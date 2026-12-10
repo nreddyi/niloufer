@@ -41,40 +41,36 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2400);
   }
 
-  /* ---------- Hero slider ---------- */
+  /* ---------- Hero slider (best sellers) ---------- */
   (function () {
     var hero = $('#heroSlider');
     if (!hero) return;
-    var copies = $$('.slide-copy', hero);
-    var imgs = $$('.slide-img', hero);
-    var thumbs = $$('.thumb', hero);
-    var nowEl = $('#slideNow');
+    var slides = $$('.slide', hero);
+    var tabs = $$('.hero-tab', hero);
     var pauseBtn = $('#sliderPause');
-    var win = $('.photo-window', hero);
     var DELAY = 6000;
     var current = 0, timer = null, userPaused = reduceMotion, hoverPaused = false;
     hero.style.setProperty('--slide-ms', DELAY + 'ms');
 
     function show(i) {
-      current = (i + copies.length) % copies.length;
-      copies.forEach(function (el, k) {
+      current = (i + slides.length) % slides.length;
+      slides.forEach(function (el, k) {
         var on = k === current;
         el.classList.toggle('is-active', on);
-        el.setAttribute('aria-hidden', on ? 'false' : 'true');
+        if (on) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true');
         $$('a, button', el).forEach(function (f) { f.tabIndex = on ? 0 : -1; });
+        if (on) {
+          hero.style.setProperty('--hero-bg', el.dataset.bg);
+          hero.style.setProperty('--hero-ink', el.dataset.ink);
+        }
       });
-      imgs.forEach(function (el, k) {
-        el.classList.toggle('is-active', k === current);
-        if (k === current && el.dataset.bg && win) win.style.setProperty('--slide-bg', el.dataset.bg);
-      });
-      thumbs.forEach(function (el, k) {
-        el.classList.toggle('is-active', k === current);
-        if (k === current) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
-        /* restart the progress bar */
-        var bar = $('.thumb-bar i', el);
+      tabs.forEach(function (el, k) {
+        var on = k === current;
+        el.classList.toggle('is-active', on);
+        if (on) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
+        var bar = $('.tab-line i', el);
         if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
       });
-      if (nowEl) nowEl.textContent = String(current + 1).padStart(2, '0');
       schedule();
     }
     function schedule() {
@@ -83,7 +79,7 @@
       hero.classList.toggle('is-paused', paused);
       if (!paused) timer = setTimeout(function () { show(current + 1); }, DELAY);
     }
-    thumbs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); }); });
+    tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); }); });
     pauseBtn.addEventListener('click', function () {
       userPaused = !userPaused;
       pauseBtn.setAttribute('aria-pressed', String(userPaused));

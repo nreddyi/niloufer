@@ -59,79 +59,104 @@
 <main id="main">
 
 <!-- ======================================================
-     SECTION: hero slider   (Shopify: sections/slideshow.liquid)
-     Tea powder products only. Full width; on desktop the
-     height is exactly the screen minus the header.
-     Text panel on the left, product photo on the right;
-     thumbnails of every slide double as the slider controls.
+     SECTION: hero slider   (Shopify: sections/bestseller-slideshow.liquid)
+     Full width and full screen height. Best sellers only (most
+     reviewed). Each slide: colour field, huge italic word behind
+     the pack, title left, price + buttons right. Tab bar along the
+     bottom doubles as the slider controls with progress lines.
      ====================================================== -->
-<section class="hero" id="heroSlider" role="region" aria-roledescription="carousel" aria-label="Niloufer tea powders">
-  <div class="hero-text">
-    <div class="slides-text">
-      <div class="slide-copy is-active" role="group" aria-roledescription="slide" aria-label="1 of 3" data-name="Niloufer Platinum Tea Powder" data-price="190" data-img="images/tea-platinum.webp">
-        <p class="eyebrow">Niloufer tea powder · 01</p>
-        <h1 class="hero-title">Niloufer <em class="mark">Platinum</em> tea powder</h1>
-        <p class="hero-tag">Handpicked from the finest, serving only the best.</p>
-        <p class="hero-price"><b>₹190</b><span class="hero-meta">3 reviews</span></p>
+<section class="hero" id="heroSlider" role="region" aria-roledescription="carousel" aria-label="Best sellers">
+  <div class="slides">
+    <article class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 4: Osmania Biscuits Classic" data-bg="#f2dfb6" data-ink="#e5c98f" data-name="Osmania Biscuits Classic" data-price="60" data-img="images/osmania-biscuits.webp">
+      <p class="slide-word" aria-hidden="true">Osmania</p>
+      <div class="slide-pack"><img src="images/osmania-biscuits.webp" data-remote="p0qzdfdmgume7hkc4ddv.webp" data-w="1200" alt="Osmania Biscuits Classic" width="1000" height="1000"></div>
+      <div class="slide-info">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Best seller · Biscuits</p>
+        <h1 class="hero-title"><em class="mark">Osmania</em> Biscuits Classic</h1>
+        <p class="hero-tag">7 reviews from our customers</p>
+      </div>
+      <div class="slide-buy">
+        <p class="hero-price"><span>Price</span><b>₹60</b></p>
         <div class="cta-row">
-          <button type="button" class="btn btn-primary add-to-cart">Add to cart</button>
+          <button type="button" class="btn btn-dark add-to-cart">Add to cart</button>
+          <a class="btn btn-ghost-dark" href="/products/osmania-biscuits">View product</a>
+        </div>
+      </div>
+    </article>
+    <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4: Niloufer Platinum Tea Powder" data-bg="#e4ddd2" data-ink="#d3c9ba" data-name="Niloufer Platinum Tea Powder" data-price="190" data-img="images/tea-platinum.webp" aria-hidden="true">
+      <p class="slide-word" aria-hidden="true">Platinum</p>
+      <div class="slide-pack"><img src="images/tea-platinum.webp" data-remote="Niloufer_Platinum_Tea_Powder.webp" data-w="1200" alt="Niloufer Platinum Tea Powder" loading="lazy" width="1000" height="1000"></div>
+      <div class="slide-info">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Best seller · Tea powder</p>
+        <h2 class="hero-title">Niloufer <em class="mark">Platinum</em> Tea Powder</h2>
+        <p class="hero-tag">3 reviews from our customers</p>
+      </div>
+      <div class="slide-buy">
+        <p class="hero-price"><span>Price</span><b>₹190</b></p>
+        <div class="cta-row">
+          <button type="button" class="btn btn-dark add-to-cart">Add to cart</button>
           <a class="btn btn-ghost-dark" href="/products/niloufer-platinum-tea-powder">View product</a>
         </div>
       </div>
-      <div class="slide-copy" role="group" aria-roledescription="slide" aria-label="2 of 3" data-name="Niloufer Double Delight Tea Powder" data-price="160" data-img="images/tea-double-delight.webp">
-        <p class="eyebrow">Niloufer tea powder · 02</p>
-        <h2 class="hero-title">Niloufer <em class="mark">Double Delight</em> tea powder</h2>
-        <p class="hero-tag">Handpicked from the finest, serving only the best.</p>
-        <p class="hero-price"><b>₹160</b><span class="hero-meta">1 review</span></p>
+    </article>
+    <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4: Niloufer Double Delight Tea Powder" data-bg="#f1e1c9" data-ink="#e2cba8" data-name="Niloufer Double Delight Tea Powder" data-price="160" data-img="images/tea-double-delight.webp" aria-hidden="true">
+      <p class="slide-word" aria-hidden="true">Double Delight</p>
+      <div class="slide-pack"><img src="images/tea-double-delight.webp" data-remote="Niloufer_Double_Delight_Tea_Powder.webp" data-w="1200" alt="Niloufer Double Delight Tea Powder" loading="lazy" width="1000" height="1000"></div>
+      <div class="slide-info">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Best seller · Tea powder</p>
+        <h2 class="hero-title">Niloufer <em class="mark">Double Delight</em> Tea Powder</h2>
+        <p class="hero-tag">1 review from our customers</p>
+      </div>
+      <div class="slide-buy">
+        <p class="hero-price"><span>Price</span><b>₹160</b></p>
         <div class="cta-row">
-          <button type="button" class="btn btn-primary add-to-cart">Add to cart</button>
+          <button type="button" class="btn btn-dark add-to-cart">Add to cart</button>
           <a class="btn btn-ghost-dark" href="/products/niloufer-double-delight-tea-powder">View product</a>
         </div>
       </div>
-      <div class="slide-copy" role="group" aria-roledescription="slide" aria-label="3 of 3" data-name="Niloufer Supreme Tea Powder" data-price="160" data-img="images/tea-supreme.webp">
-        <p class="eyebrow">Niloufer tea powder · 03</p>
-        <h2 class="hero-title">Niloufer <em class="mark">Supreme</em> tea powder</h2>
-        <p class="hero-tag">Handpicked from the finest, serving only the best.</p>
-        <p class="hero-price"><b>₹160</b></p>
+    </article>
+    <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4: Dry Fruit Biscuits" data-bg="#ead9cc" data-ink="#dcc4b2" data-name="Dry Fruit Biscuits" data-price="140" data-img="images/dry-fruit-biscuits.webp" aria-hidden="true">
+      <p class="slide-word" aria-hidden="true">Dry Fruit</p>
+      <div class="slide-pack"><img src="images/dry-fruit-biscuits.webp" data-remote="DryFruitBiscuits.webp" data-w="1200" alt="Dry Fruit Biscuits" loading="lazy" width="1000" height="1000"></div>
+      <div class="slide-info">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>Best seller · Biscuits</p>
+        <h2 class="hero-title"><em class="mark">Dry Fruit</em> Biscuits</h2>
+        <p class="hero-tag">1 review from our customers</p>
+      </div>
+      <div class="slide-buy">
+        <p class="hero-price"><span>Price</span><b>₹140</b></p>
         <div class="cta-row">
-          <button type="button" class="btn btn-primary add-to-cart">Add to cart</button>
-          <a class="btn btn-ghost-dark" href="/products/niloufer-supreme-dust-tea-powder">View product</a>
+          <button type="button" class="btn btn-dark add-to-cart">Add to cart</button>
+          <a class="btn btn-ghost-dark" href="/products/dry-fruit-biscuits">View product</a>
         </div>
       </div>
-    </div>
-
-    <div class="hero-nav">
-      <p class="hero-count" aria-hidden="true"><b id="slideNow">01</b><span>/03</span></p>
-      <div class="thumbs" role="group" aria-label="Choose a slide">
-        <button class="thumb is-active" type="button" aria-label="Slide 1: Niloufer Platinum Tea Powder" aria-current="true"><img src="images/tea-platinum.webp" data-remote="Niloufer_Platinum_Tea_Powder.webp" data-w="300" alt="" width="160" height="160"><span class="thumb-bar"><i></i></span></button>
-        <button class="thumb" type="button" aria-label="Slide 2: Niloufer Double Delight Tea Powder"><img src="images/tea-double-delight.webp" data-remote="Niloufer_Double_Delight_Tea_Powder.webp" data-w="300" alt="" width="160" height="160"><span class="thumb-bar"><i></i></span></button>
-        <button class="thumb" type="button" aria-label="Slide 3: Niloufer Supreme Tea Powder"><img src="images/tea-supreme.webp" data-remote="Niloufer_Supreme_Tea_Powder_front.webp" data-w="300" alt="" width="160" height="160"><span class="thumb-bar"><i></i></span></button>
-      </div>
-      <button class="icon-btn hero-pause" id="sliderPause" type="button" aria-pressed="false" aria-label="Pause slideshow">
-        <svg class="ico-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-        <svg class="ico-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-      </button>
-    </div>
+    </article>
   </div>
 
-  <div class="hero-photo">
-    <div class="photo-window">
-      <img class="slide-img is-active" src="images/tea-platinum.webp" data-remote="Niloufer_Platinum_Tea_Powder.webp" data-w="1200" data-bg="#ece3d3" alt="Niloufer Platinum Tea Powder" width="1000" height="1000">
-      <img class="slide-img" src="images/tea-double-delight.webp" data-remote="Niloufer_Double_Delight_Tea_Powder.webp" data-w="1200" data-bg="#f3e4c6" alt="Niloufer Double Delight Tea Powder" loading="lazy" width="1000" height="1000">
-      <img class="slide-img" src="images/tea-supreme.webp" data-remote="Niloufer_Supreme_Tea_Powder_front.webp" data-w="1200" data-bg="#e8e2d8" alt="Niloufer Supreme Tea Powder" loading="lazy" width="1000" height="1000">
+  <!-- creative: rotating seal -->
+  <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="Since 1978, Hyderabad">
+    <defs><path id="sealPath" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+    <circle cx="60" cy="60" r="59" fill="#17130f"/>
+    <g class="seal-ring"><text font-size="10.5" font-weight="600" letter-spacing="1" fill="#f9b231"><textPath href="#sealPath" textLength="276" lengthAdjust="spacing">SINCE 1978 · HYDERABAD · SINCE 1978 · HYDERABAD ·</textPath></text></g>
+    <g fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M45 58h26v8a11 11 0 0 1-11 11h-4a11 11 0 0 1-11-11v-8Z"/>
+      <path d="M71 61h3a5 5 0 0 1 0 10h-3"/>
+      <path class="wisp" d="M52 52c-3-4 3-6 0-10"/>
+      <path class="wisp w2" d="M60 52c-3-4 3-6 0-10"/>
+    </g>
+  </svg>
+
+  <div class="hero-bar">
+    <div class="hero-tabs" role="group" aria-label="Choose a best seller">
+      <button class="hero-tab is-active" type="button" aria-current="true"><span class="tab-line"><i></i></span><span class="tab-num">01</span><span class="tab-name">Osmania Biscuits Classic</span><span class="tab-price">₹60</span></button>
+      <button class="hero-tab" type="button"><span class="tab-line"><i></i></span><span class="tab-num">02</span><span class="tab-name">Niloufer Platinum Tea Powder</span><span class="tab-price">₹190</span></button>
+      <button class="hero-tab" type="button"><span class="tab-line"><i></i></span><span class="tab-num">03</span><span class="tab-name">Niloufer Double Delight Tea Powder</span><span class="tab-price">₹160</span></button>
+      <button class="hero-tab" type="button"><span class="tab-line"><i></i></span><span class="tab-num">04</span><span class="tab-name">Dry Fruit Biscuits</span><span class="tab-price">₹140</span></button>
     </div>
-    <!-- creative: rotating seal on the edge of the photo -->
-    <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="Since 1978, Hyderabad">
-      <defs><path id="sealPath" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
-      <circle cx="60" cy="60" r="59" fill="#f9b231"/>
-      <g class="seal-ring"><text font-size="10.5" font-weight="600" letter-spacing="1" fill="#17130f"><textPath href="#sealPath" textLength="276" lengthAdjust="spacing">SINCE 1978 · HYDERABAD · SINCE 1978 · HYDERABAD ·</textPath></text></g>
-      <g fill="none" stroke="#17130f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M45 58h26v8a11 11 0 0 1-11 11h-4a11 11 0 0 1-11-11v-8Z"/>
-        <path d="M71 61h3a5 5 0 0 1 0 10h-3"/>
-        <path class="wisp" d="M52 52c-3-4 3-6 0-10"/>
-        <path class="wisp w2" d="M60 52c-3-4 3-6 0-10"/>
-      </g>
-    </svg>
+    <button class="icon-btn hero-pause" id="sliderPause" type="button" aria-pressed="false" aria-label="Pause slideshow">
+      <svg class="ico-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+      <svg class="ico-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+    </button>
   </div>
 </section>
 
