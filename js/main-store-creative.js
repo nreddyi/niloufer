@@ -47,7 +47,8 @@
     var hero = $('#heroSlider');
     if (!hero) return;
     var slides = $$('.slide', hero);
-    var tabs = $$('.hero-tab', hero);
+    var tabs = $$('.hseg', hero);
+    var nowEl = $('#stageNow');
     var pauseBtn = $('#sliderPause');
     var DELAY = 6000;
     var current = 0, timer = null, userPaused = reduceMotion, hoverPaused = false;
@@ -69,9 +70,11 @@
         var on = k === current;
         el.classList.toggle('is-active', on);
         if (on) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
-        var bar = $('.tab-line i', el);
+        el.classList.toggle('is-done', k < current);
+        var bar = $('i', el);
         if (bar) { bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; }
       });
+      if (nowEl) nowEl.textContent = String(current + 1).padStart(2, '0');
       schedule();
     }
     function schedule() {
@@ -81,6 +84,7 @@
       if (!paused) timer = setTimeout(function () { show(current + 1); }, DELAY);
     }
     tabs.forEach(function (t, k) { t.addEventListener('click', function () { show(k); }); });
+    $$('.stage-arrow', hero).forEach(function (b) { b.addEventListener('click', function () { show(current + Number(b.dataset.dir)); }); });
     pauseBtn.addEventListener('click', function () {
       userPaused = !userPaused;
       pauseBtn.setAttribute('aria-pressed', String(userPaused));
