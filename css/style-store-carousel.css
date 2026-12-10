@@ -237,7 +237,7 @@ button { cursor: pointer; }
 /* About: YouTube video. Plays muted by itself while on screen; no YouTube
    controls or captions. The cover image hides the player until it is playing,
    and the player is taller than the frame so YouTube's overlays are cropped. */
-.about:has(.about-video) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+@media (min-width: 901px) { .about:has(.about-video) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
 .about-video { position: relative; }
 /* the film is shot wide with black bars inside a 16:9 file: show it at 2.35:1 */
 .yt-frame { position: relative; aspect-ratio: 2.35 / 1; overflow: hidden; border-radius: var(--radius); background: #17130f; }
