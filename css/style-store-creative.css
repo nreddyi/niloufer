@@ -1,6 +1,6 @@
 /* ==========================================================
    Café Niloufer — homepage "store, creative" (static HTML prototype for Shopify)
-   Layout: slim header with a search panel, full-width best-seller
+   Layout: two-row store header (search bar + category menu), full-width best-seller
    hero (colour field, big italic word, tab bar), shop with a filter side panel
    and a product carousel, a sun-arc tea timeline, dark gift carousel,
    statement about block, ticket-style workshop.
@@ -94,20 +94,36 @@ button { cursor: pointer; }
 .pill-btn:hover { border-color: var(--text); }
 .pill-dark { background: var(--dark); border-color: var(--dark); color: #fff; font-weight: 600; }
 .pill-dark:hover { background: #3a332c; }
-.cart-count { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--text); font-size: 0.72rem; font-weight: 700; line-height: 20px; text-align: center; }
+.cart-count { position: absolute; top: -7px; right: -9px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: var(--text); font-size: 0.7rem; font-weight: 700; line-height: 18px; text-align: center; }
 .cart-count.bump { animation: bump .35s ease; }
 @keyframes bump { 50% { transform: scale(1.35); } }
 
-/* ---------- Header ---------- */
-.site-header { position: sticky; top: 0; z-index: 60; background: rgba(251, 250, 247, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.header-inner { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 40px); min-height: 72px; }
-.menu-btn { display: none; margin-left: -10px; }
-.logo img { width: 96px; height: auto; }
-.primary-nav { flex: 1; }
-.primary-nav ul { display: flex; justify-content: center; gap: clamp(14px, 2.4vw, 36px); }
-.primary-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.92rem; font-weight: 500; color: var(--body); white-space: nowrap; background: linear-gradient(var(--accent), var(--accent)) no-repeat left 78% / 0 2px; transition: background-size .25s ease, color .15s ease; }
-.primary-nav a:hover { color: var(--text); background-size: 100% 2px; }
-.header-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+/* ---------- Header (same menu as the store version) ----------
+   Row 1: logo, search bar, account, cart. Row 2: category links
+   left, page links right. */
+.site-header { position: sticky; top: 0; z-index: 60; background: rgba(251, 250, 247, .96); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.header-main { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 36px); min-height: 76px; }
+.menu-btn { display: none; margin-left: -8px; }
+.logo img { width: 104px; height: auto; }
+.head-search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; max-width: 720px; height: 46px; padding-left: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--muted); transition: border-color .15s ease, background-color .15s ease; }
+.head-search:focus-within { border-color: var(--text); background: var(--white); }
+.head-search input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; color: var(--text); }
+.head-search input:focus { outline: none; }
+.head-search input::placeholder { color: var(--muted); }
+.head-search-btn { height: 100%; padding: 0 18px; border: 0; border-left: 1px solid var(--line); border-radius: 0 10px 10px 0; background: transparent; font-weight: 600; font-size: 0.9rem; color: var(--text); }
+.head-search-btn:hover { background: var(--line); }
+.header-actions { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.head-action { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--text); font-weight: 500; font-size: 0.92rem; }
+.head-action:hover { background: var(--surface); }
+.cart-btn { border: 1px solid var(--line); background: var(--white); }
+.cart-icon { position: relative; display: inline-flex; }
+.cart-label { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cat-nav { border-top: 1px solid var(--line); }
+.cat-nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.cat-links, .page-links { display: flex; gap: clamp(14px, 2vw, 28px); }
+.cat-nav a { display: inline-flex; align-items: center; min-height: 46px; font-size: 0.92rem; font-weight: 500; color: var(--body); white-space: nowrap; background: linear-gradient(var(--accent), var(--accent)) no-repeat left 82% / 0 2px; transition: background-size .25s ease, color .15s ease; }
+.cat-nav a:hover { color: var(--text); background-size: 100% 2px; }
+.page-links a { color: var(--muted); }
 
 /* ---------- Hero: best sellers ----------
    Full width, full screen height (minus the header). Each slide
@@ -413,7 +429,7 @@ button { cursor: pointer; }
   .slide-pack img.is-wide { width: min(74vw, 64vh, 640px); height: auto; }
   .slide-info { grid-column: 1; grid-row: 2; }
   .slide-buy { grid-column: 2; grid-row: 2; align-self: end; }
-  .primary-nav { display: none; }
+  .page-links { display: none; }
   .menu-btn { display: inline-flex; }
   .rail { --per: 2.3; }
   .rail-gifts { --per: 3; }
@@ -427,8 +443,15 @@ button { cursor: pointer; }
 
 @media (max-width: 900px) {
   .hide-sm { display: none; }
-  .header-inner { min-height: 62px; }
-  .logo img { width: 80px; }
+  .header-main { flex-wrap: wrap; gap: 6px 10px; min-height: 0; padding-block: 8px 10px; }
+  .logo img { width: 84px; }
+  .cart-btn { padding: 0 10px; }
+  .head-search { order: 5; flex: 1 1 100%; width: 100%; max-width: none; height: 44px; }
+  .head-search-btn { padding: 0 12px; }
+  .cat-links { overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  .cat-links::-webkit-scrollbar { display: none; }
+  .cat-nav-inner { display: block; }
+  .cat-nav a { min-height: 42px; }
 
 
   .shop-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }

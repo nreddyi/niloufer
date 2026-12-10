@@ -30,6 +30,7 @@
   var setChrome = function () { document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px'); };
   setChrome();
   window.addEventListener('resize', setChrome);
+  if (window.ResizeObserver) new ResizeObserver(setChrome).observe(header);
 
   /* ---------- Toast ---------- */
   var toastEl = $('#toast');
@@ -320,7 +321,15 @@
       searchResults.appendChild(li);
     });
   }
-  $('#searchOpen').addEventListener('click', function () { open(searchPanel, searchInput); });
+  /* header search bar: Enter / Search opens the results panel */
+  var headForm = $('#headSearchForm');
+  var headSearch = $('#headSearch');
+  if (headForm) headForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    searchInput.value = headSearch.value;
+    renderSearch();
+    open(searchPanel, searchInput);
+  });
   searchInput.addEventListener('input', renderSearch);
   $$('.chip[data-q]', searchPanel).forEach(function (c) {
     c.addEventListener('click', function () { searchInput.value = c.dataset.q; renderSearch(); searchInput.focus(); });
