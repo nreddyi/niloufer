@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style-store-carousel.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -83,72 +83,95 @@
 <main id="main">
 
 <!-- ======================================================
-     SECTION: hero slider   (Shopify: sections/slideshow.liquid)
+     SECTION: hero slider   (Shopify: sections/product-stage.liquid)
      Full width; height = screen height minus everything above it.
+     Product stage: the current box sits big in the middle with the
+     next and previous boxes peeking at the sides (click to move).
+     Big italic name behind, details centred below, progress
+     segments along the bottom. Tea powders first.
      ====================================================== -->
-<section class="hero" id="heroSlider" role="region" aria-roledescription="carousel" aria-label="Featured">
-  <div class="slides">
-    <article class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5">
-      <div class="slide-bg"><img src="images/banner-tea.png" data-remote="NC_Web_1920x800_final.png" data-w="1920" alt="" width="1920" height="800"></div>
-      <div class="wrap slide-copy">
-        <p class="eyebrow">Niloufer tea powders</p>
-        <h1 class="slide-title">Handpicked from the finest, serving only the best.</h1>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#shop" data-jump="tea">Shop tea powder</a>
-          <a class="btn btn-light" href="#shop">Shop all products</a>
-        </div>
+<section class="hero" id="heroSlider" role="region" aria-roledescription="carousel" aria-label="Our products">
+  <div class="stage-words" aria-hidden="true">
+    <p class="stage-word is-active">Platinum</p>
+    <p class="stage-word">Double Delight</p>
+    <p class="stage-word">Supreme</p>
+    <p class="stage-word">Osmania</p>
+    <p class="stage-word">Dry Fruit</p>
+  </div>
+  <div class="stage-packs">
+    <button class="pack" type="button" data-i="0" aria-label="Show Niloufer Platinum Tea Powder" tabindex="-1"><img src="images/hero-platinum.webp" alt="" width="440" height="507"></button>
+    <button class="pack" type="button" data-i="1" aria-label="Show Niloufer Double Delight Tea Powder" tabindex="-1"><img src="images/hero-double-delight.webp" alt="" width="800" height="1043" loading="lazy"></button>
+    <button class="pack" type="button" data-i="2" aria-label="Show Niloufer Supreme Tea Powder" tabindex="-1"><img src="images/hero-supreme.webp" alt="" width="444" height="504" loading="lazy"></button>
+    <button class="pack" type="button" data-i="3" aria-label="Show Osmania Biscuits Classic" tabindex="-1"><img class="is-wide" src="images/hero-osmania-biscuits.webp" alt="" width="441" height="328" loading="lazy"></button>
+    <button class="pack" type="button" data-i="4" aria-label="Show Dry Fruit Biscuits" tabindex="-1"><img class="is-wide" src="images/hero-dry-fruit-biscuits.webp" alt="" width="444" height="337" loading="lazy"></button>
+  </div>
+  <button class="stage-arrow stage-prev" type="button" data-dir="-1" aria-label="Previous product"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="stage-arrow stage-next" type="button" data-dir="1" aria-label="Next product"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  <div class="stage-info">
+    <article class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5: Niloufer Platinum Tea Powder" data-bg="#ece0cf" data-ink="#dccbb2" data-name="Niloufer Platinum Tea Powder" data-price="190" data-img="images/hero-platinum.webp">
+      <p class="stage-eyebrow">Tea powder</p>
+      <h1 class="stage-title">Niloufer <em>Platinum</em> Tea Powder</h1>
+      <p class="stage-tag">Goodness of rich taste · 3 reviews</p>
+      <div class="stage-buy">
+        <p class="stage-price">₹190</p>
+        <button type="button" class="btn btn-dark add-to-cart">Add to cart</button>
+        <a class="btn btn-light" href="/products/niloufer-platinum-tea-powder">View product</a>
       </div>
     </article>
-    <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5">
-      <div class="slide-bg"><img src="images/banner-biscuits.jpg" data-remote="CF_Niloufer_fruit_biscuit_web_banner_301025.jpg" data-w="1920" alt="" loading="lazy" width="1920" height="800"></div>
-      <div class="wrap slide-copy">
-        <p class="eyebrow">Fruit biscuits</p>
-        <h2 class="slide-title">Newly improved taste, same indulgence.</h2>
-        <div class="cta-row"><a class="btn btn-primary" href="#shop" data-jump="biscuits">Shop biscuits</a></div>
+    <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5: Niloufer Double Delight Tea Powder" data-bg="#e3ead9" data-ink="#cbd8bc" data-name="Niloufer Double Delight Tea Powder" data-price="160" data-img="images/hero-double-delight.webp">
+      <p class="stage-eyebrow">Tea powder</p>
+      <h2 class="stage-title">Niloufer <em>Double Delight</em> Tea Powder</h2>
+      <p class="stage-tag">Special blend, strong &amp; tasty · 1 review</p>
+      <div class="stage-buy">
+        <p class="stage-price">₹160</p>
+        <button type="button" class="btn btn-dark add-to-cart">Add to cart</button>
+        <a class="btn btn-light" href="/products/niloufer-double-delight-tea-powder">View product</a>
       </div>
     </article>
-    <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5">
-      <div class="slide-bg"><img src="images/banner-gifts.webp" data-remote="GIFT_BOX.webp" data-w="1920" alt="" loading="lazy" width="1920" height="800"></div>
-      <div class="wrap slide-copy">
-        <p class="eyebrow">Treazures gift boxes</p>
-        <h2 class="slide-title">Pleazures of gifting.</h2>
-        <div class="cta-row"><a class="btn btn-primary" href="#gifts">Shop gift boxes</a></div>
+    <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Niloufer Supreme Tea Powder" data-bg="#dfe3ee" data-ink="#c6cde0" data-name="Niloufer Supreme Tea Powder" data-price="160" data-img="images/hero-supreme.webp">
+      <p class="stage-eyebrow">Tea powder</p>
+      <h2 class="stage-title">Niloufer <em>Supreme</em> Tea Powder</h2>
+      <p class="stage-tag">Strong taste, rich aroma</p>
+      <div class="stage-buy">
+        <p class="stage-price">₹160</p>
+        <button type="button" class="btn btn-dark add-to-cart">Add to cart</button>
+        <a class="btn btn-light" href="/products/niloufer-supreme-dust-tea-powder">View product</a>
       </div>
     </article>
-    <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5">
-      <div class="slide-bg"><img src="images/banner-tearoom.webp" data-remote="TEA_ROOMS_BANNER.webp" data-w="1920" alt="" loading="lazy" width="1920" height="800"></div>
-      <div class="wrap slide-copy">
-        <p class="eyebrow">Tea rooms</p>
-        <h2 class="slide-title">A shelter to gossip, fun and lots of love.</h2>
-        <div class="cta-row"><a class="btn btn-primary" href="/pages/outlets">Find an outlet</a></div>
+    <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Osmania Biscuits Classic" data-bg="#f2dfb6" data-ink="#e5c98f" data-name="Osmania Biscuits Classic" data-price="60" data-img="images/hero-osmania-biscuits.webp">
+      <p class="stage-eyebrow">Biscuits</p>
+      <h2 class="stage-title"><em>Osmania</em> Biscuits Classic</h2>
+      <p class="stage-tag">7 reviews from our customers</p>
+      <div class="stage-buy">
+        <p class="stage-price">₹60</p>
+        <button type="button" class="btn btn-dark add-to-cart">Add to cart</button>
+        <a class="btn btn-light" href="/products/osmania-biscuits">View product</a>
       </div>
     </article>
-    <article class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5">
-      <div class="slide-bg"><img src="images/banner-order.webp" data-remote="ONLINE_ORDER.webp" data-w="1920" alt="" loading="lazy" width="1920" height="800"></div>
-      <div class="wrap slide-copy">
-        <p class="eyebrow">Order online</p>
-        <h2 class="slide-title">Skip the line, order online.</h2>
-        <div class="cta-row"><a class="btn btn-primary" href="#shop">Start shopping</a></div>
+    <article class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Dry Fruit Biscuits" data-bg="#ead9cc" data-ink="#dcc4b2" data-name="Dry Fruit Biscuits" data-price="140" data-img="images/hero-dry-fruit-biscuits.webp">
+      <p class="stage-eyebrow">Biscuits</p>
+      <h2 class="stage-title"><em>Dry Fruit</em> Biscuits</h2>
+      <p class="stage-tag">1 review from our customers</p>
+      <div class="stage-buy">
+        <p class="stage-price">₹140</p>
+        <button type="button" class="btn btn-dark add-to-cart">Add to cart</button>
+        <a class="btn btn-light" href="/products/dry-fruit-biscuits">View product</a>
       </div>
     </article>
   </div>
-
-  <div class="wrap hero-controls">
-    <div class="dots">
-      <button class="dot is-active" type="button" aria-label="Go to slide 1" aria-current="true"></button>
-      <button class="dot" type="button" aria-label="Go to slide 2"></button>
-      <button class="dot" type="button" aria-label="Go to slide 3"></button>
-      <button class="dot" type="button" aria-label="Go to slide 4"></button>
-      <button class="dot" type="button" aria-label="Go to slide 5"></button>
+  <div class="wrap stage-bar">
+    <p class="stage-count" aria-hidden="true"><b id="stageNow">01</b> / 05</p>
+    <div class="hsegs">
+      <button class="hseg is-active" type="button" aria-label="Go to slide 1: Niloufer Platinum Tea Powder" aria-current="true"><i></i></button>
+      <button class="hseg" type="button" aria-label="Go to slide 2: Niloufer Double Delight Tea Powder"><i></i></button>
+      <button class="hseg" type="button" aria-label="Go to slide 3: Niloufer Supreme Tea Powder"><i></i></button>
+      <button class="hseg" type="button" aria-label="Go to slide 4: Osmania Biscuits Classic"><i></i></button>
+      <button class="hseg" type="button" aria-label="Go to slide 5: Dry Fruit Biscuits"><i></i></button>
     </div>
-    <div class="hero-buttons">
-      <button class="hero-btn" type="button" data-dir="-1" aria-label="Previous slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <button class="hero-btn" type="button" id="sliderPause" aria-pressed="false" aria-label="Pause slideshow">
-        <svg class="ico-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
-        <svg class="ico-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-      </button>
-      <button class="hero-btn" type="button" data-dir="1" aria-label="Next slide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-    </div>
+    <button class="hero-btn" type="button" id="sliderPause" aria-pressed="false" aria-label="Pause slideshow">
+      <svg class="ico-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+      <svg class="ico-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+    </button>
   </div>
 </section>
 

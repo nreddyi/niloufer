@@ -43,52 +43,78 @@
 
   /* ----------------------------------------------------------
      3. Hero slider
-     Autoplays every 6s; pauses on hover / focus / Pause button;
-     arrows, dots, keyboard and swipe.
+     Product stage. Autoplays every 6s; pauses on hover / focus /
+     Pause button; arrows, side boxes, segments, keyboard and swipe.
      ---------------------------------------------------------- */
   if (slider) {
     var slides = slider.querySelectorAll('.slide');
-    var dots = slider.querySelectorAll('.dot');
+    var packs = slider.querySelectorAll('.pack');
+    var words = slider.querySelectorAll('.stage-word');
+    var segs = slider.querySelectorAll('.hseg');
+    var nowEl = document.getElementById('stageNow');
     var pauseBtn = document.getElementById('sliderPause');
     var DELAY = 6000;
+    var count = slides.length;
     var current = 0;
     var timer = null;
     var userPaused = reduceMotion;
     var hovering = false;
+    slider.style.setProperty('--slide-ms', DELAY + 'ms');
 
     function show(index) {
-      current = (index + slides.length) % slides.length;
+      current = (index + count) % count;
       slides.forEach(function (s, i) {
         var active = i === current;
         s.classList.toggle('is-active', active);
         s.setAttribute('aria-hidden', String(!active));
-        if (active) { s.removeAttribute('inert'); } else { s.setAttribute('inert', ''); }
+        if (active) {
+          s.removeAttribute('inert');
+          slider.style.setProperty('--hero-bg', s.dataset.bg);
+          slider.style.setProperty('--hero-ink', s.dataset.ink);
+        } else { s.setAttribute('inert', ''); }
       });
-      dots.forEach(function (d, i) {
-        d.classList.toggle('is-active', i === current);
-        if (i === current) { d.setAttribute('aria-current', 'true'); } else { d.removeAttribute('aria-current'); }
+      packs.forEach(function (p, i) {
+        var pos = i - current;
+        if (pos > count / 2) pos -= count;
+        if (pos < -count / 2) pos += count;
+        p.dataset.pos = String(pos);
+        p.tabIndex = Math.abs(pos) === 1 ? 0 : -1;
+        p.setAttribute('aria-hidden', String(Math.abs(pos) !== 1));
       });
+      words.forEach(function (w, i) { w.classList.toggle('is-active', i === current); });
+      segs.forEach(function (g, i) {
+        g.classList.toggle('is-active', i === current);
+        g.classList.toggle('is-done', i < current);
+        if (i === current) { g.setAttribute('aria-current', 'true'); } else { g.removeAttribute('aria-current'); }
+        var bar = g.querySelector('i');
+        bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+      });
+      if (nowEl) nowEl.textContent = String(current + 1).padStart(2, '0');
+      start();
     }
-    function stop() { clearInterval(timer); timer = null; }
+    function stop() { clearTimeout(timer); timer = null; }
     function start() {
       stop();
-      if (userPaused || hovering) return;
-      timer = setInterval(function () { show(current + 1); }, DELAY);
+      var paused = userPaused || hovering;
+      slider.classList.toggle('is-paused', paused);
+      if (paused) return;
+      timer = setTimeout(function () { show(current + 1); }, DELAY);
     }
     function syncPauseBtn() {
       pauseBtn.setAttribute('aria-pressed', String(userPaused));
       pauseBtn.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
     }
 
-    slider.querySelectorAll('.hero-btn[data-dir]').forEach(function (btn) {
-      btn.addEventListener('click', function () { show(current + Number(btn.dataset.dir)); start(); });
+    slider.querySelectorAll('.stage-arrow').forEach(function (btn) {
+      btn.addEventListener('click', function () { show(current + Number(btn.dataset.dir)); });
     });
-    dots.forEach(function (dot, i) { dot.addEventListener('click', function () { show(i); start(); }); });
+    packs.forEach(function (p, i) { p.addEventListener('click', function () { if (i !== current) show(i); }); });
+    segs.forEach(function (g, i) { g.addEventListener('click', function () { show(i); }); });
     pauseBtn.addEventListener('click', function () { userPaused = !userPaused; syncPauseBtn(); start(); });
-    slider.addEventListener('mouseenter', function () { hovering = true; stop(); });
+    slider.addEventListener('mouseenter', function () { hovering = true; start(); });
     slider.addEventListener('mouseleave', function () { hovering = false; start(); });
-    slider.addEventListener('focusin', stop);
-    slider.addEventListener('focusout', start);
+    slider.addEventListener('focusin', function () { hovering = true; start(); });
+    slider.addEventListener('focusout', function (e) { if (!slider.contains(e.relatedTarget)) { hovering = false; start(); } });
     slider.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') { show(current - 1); }
       if (e.key === 'ArrowRight') { show(current + 1); }
@@ -100,13 +126,12 @@
     slider.addEventListener('touchend', function (e) {
       if (startX === null) return;
       var dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 48) { show(current + (dx < 0 ? 1 : -1)); start(); }
+      if (Math.abs(dx) > 48) { show(current + (dx < 0 ? 1 : -1)); }
       startX = null;
     }, { passive: true });
 
-    show(0);
     syncPauseBtn();
-    start();
+    show(0);
   }
 
   /* ----------------------------------------------------------
@@ -402,12 +427,13 @@
   document.querySelectorAll('.add-to-cart').forEach(function (btn) {
     var label = btn.textContent;
     btn.addEventListener('click', function () {
-      var card = btn.closest('.product');
+      var card = btn.closest('[data-name]');
       var name = card.dataset.name;
       var price = Number(card.dataset.price);
       var input = card.querySelector('.qty-input');
       var qty = input ? clampQty(Number(input.value)) : 1;
-      var img = card.querySelector('.product-media img').currentSrc || card.querySelector('.product-media img').src;
+      var media = card.querySelector('.product-media img');
+      var img = media ? (media.currentSrc || media.src) : (card.dataset.img || '');
 
       var existing = cart.filter(function (i) { return i.name === name; })[0];
       if (existing) { existing.qty = Math.min(20, existing.qty + qty); }
