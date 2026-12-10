@@ -9,8 +9,33 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style-product-2.css?v=2">
+  <link rel="stylesheet" href="css/style-product-2.css?v=3">
   <script>document.documentElement.classList.add('js');</script>
+<script>
+  /* Logo / Home link: go back to the homepage option the visitor came from.
+     Uses ?home=, then the page they came from, then the last option seen
+     in this tab; otherwise the default below. */
+  (function () {
+    var DEFAULT = 'index-store-creative.html';
+    var home = null;
+    var m = location.search.match(/[?&]home=([\w-]+)/);
+    if (m) home = 'index-store-' + m[1] + '.html';
+    if (!home && document.referrer) {
+      var r = document.referrer.split(/[?#]/)[0].split('/').pop();
+      if (/^index[\w-]*\.html$/.test(r)) home = r;
+    }
+    try {
+      if (home) sessionStorage.setItem('niloHome', home);
+      else home = sessionStorage.getItem('niloHome');
+    } catch (e) {}
+    var ALLOWED = ["index-store-creative.html"];
+    if (ALLOWED.indexOf(home) < 0) home = DEFAULT;
+    if (home === 'index-store-carousel-2.html') document.documentElement.classList.add('home-carousel-2');
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('a[data-home]').forEach(function (a) { a.href = home; });
+    });
+  })();
+</script>
 </head>
 <body>
 <!-- Product option B (product-2.html): own stylesheet css/style-product-2.css and script js/main-product-2.js -->
@@ -423,6 +448,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/main-product-2.js?v=2"></script>
+<script src="js/main-product-2.js?v=3"></script>
 </body>
 </html>
