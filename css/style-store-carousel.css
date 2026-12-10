@@ -239,10 +239,11 @@ button { cursor: pointer; }
    and the player is taller than the frame so YouTube's overlays are cropped. */
 .about:has(.about-video) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
 .about-video { position: relative; }
-.yt-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: #17130f; }
-/* the player is 180px taller than the frame: the video fills the frame and
+/* the film is shot wide with black bars inside a 16:9 file: show it at 2.35:1 */
+.yt-frame { position: relative; aspect-ratio: 2.35 / 1; overflow: hidden; border-radius: var(--radius); background: #17130f; }
+/* the player is taller than the frame (16:9 video + 180px): the picture fills the frame and
    YouTube's title bar (top) and logo bar (bottom) sit in the hidden strips */
-.yt-frame > div, .yt-frame iframe { position: absolute; left: 0; top: 50%; width: 100%; height: calc(100% + 180px); border: 0; transform: translateY(-50%); pointer-events: none; }
+.yt-frame > div, .yt-frame iframe { position: absolute; left: 0; top: 50%; width: 100%; height: calc(132.2% + 180px); border: 0; transform: translateY(-50%); pointer-events: none; }
 .yt-poster { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .8s ease; }
 .yt-frame.is-playing .yt-poster { opacity: 0; pointer-events: none; }
 .yt-sound { position: absolute; z-index: 2; right: 12px; bottom: 12px; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: rgba(23, 19, 15, .55); color: #fff; backdrop-filter: blur(6px); cursor: pointer; }
