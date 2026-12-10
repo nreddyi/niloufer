@@ -127,9 +127,9 @@ button { cursor: pointer; }
    Full width, as tall as the screen minus everything above it.
    Text left, product right; background colour per product. */
 .hero { --hero-bg: #f8e1d8; --hero-ink: #eeb4a3; --serif: "Instrument Serif", Georgia, serif; position: relative; display: flex; flex-direction: column; height: max(560px, calc(100vh - var(--chrome-h))); height: max(560px, calc(100svh - var(--chrome-h))); overflow: hidden; background: var(--hero-bg); transition: background-color .8s ease; }
-.stage { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(24px, 4vw, 64px); }
+.stage { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: stretch; gap: clamp(24px, 4vw, 64px); }
 
-.stage-info { display: grid; }
+.stage-info { display: grid; align-self: center; }
 .slide { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease, visibility 0s linear .5s; }
 .slide.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .6s ease .2s, transform .6s ease .2s, visibility 0s; }
 .stage-eyebrow { margin: 0 0 16px; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, .65); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text); }
@@ -141,15 +141,15 @@ button { cursor: pointer; }
 .stage-buy .btn-light { background: rgba(255, 255, 255, .7); }
 .stage-buy .btn-light:hover { background: #fff; }
 
-.stage-packs { position: relative; height: 100%; min-height: 0; }
-.stage-disc { position: absolute; left: 50%; top: 50%; width: min(88%, 74vh); aspect-ratio: 1; border-radius: 50%; background: var(--hero-ink); transform: translate(-50%, -50%); transition: background-color .8s ease; }
+.stage-packs { position: relative; min-height: 0; }
+.stage-disc { position: absolute; left: 50%; top: 50%; height: min(84%, 640px); max-width: 92%; aspect-ratio: 1; border-radius: 50%; background: var(--hero-ink); transform: translate(-50%, -50%); transition: background-color .8s ease; }
 .stage-disc::after { content: ""; position: absolute; inset: -18px; border-radius: 50%; border: 1.5px dashed rgba(23, 19, 15, .18); animation: stage-spin 60s linear infinite; }
 @keyframes stage-spin { to { transform: rotate(360deg); } }
 .pack { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; transform: translateX(60px) scale(.94) rotate(4deg); transition: opacity .6s ease, transform .9s cubic-bezier(.2, .7, .2, 1); pointer-events: none; }
 .pack.is-active { opacity: 1; transform: none; }
 .pack.is-leaving { opacity: 0; transform: translateX(-60px) scale(.94) rotate(-4deg); }
-.pack img { width: auto; height: min(58vh, 600px); filter: drop-shadow(0 30px 36px rgba(23, 19, 15, .3)); }
-.pack img.is-wide { width: min(42vw, 70vh, 680px); height: auto; }
+.pack img { width: auto; height: min(68%, 520px); max-width: 80%; object-fit: contain; filter: drop-shadow(0 30px 36px rgba(23, 19, 15, .3)); }
+.pack img.is-wide { width: min(86%, 640px); height: auto; max-height: 60%; }
 
 .stage-bar { position: relative; z-index: 3; display: flex; align-items: center; gap: 18px; padding-block: 0 clamp(14px, 2.4vh, 24px); }
 .stage-count { margin: 0; min-width: 64px; font-size: 0.85rem; color: var(--body); font-variant-numeric: tabular-nums; }
