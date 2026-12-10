@@ -283,12 +283,14 @@ button { cursor: pointer; }
 .workshop-card { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; align-items: center; gap: clamp(20px, 3vw, 48px); }
 .workshop-card .result-count, .workshop-card .info-rows { margin-bottom: 0; }
 /* workshop: text left, tea-room photo right */
-.workshop-card { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: stretch; gap: 0; padding: 0; overflow: hidden; }
-.workshop-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(24px, 3.5vw, 48px); }
-.workshop-copy h2 { margin-bottom: 8px; font-size: clamp(1.7rem, 2.8vw, 2.4rem); }
-.workshop-copy .result-count { margin-bottom: 20px; }
-.workshop-copy .info-rows { margin-bottom: 24px; }
-.workshop-media { position: relative; min-height: 320px; }
+.workshop-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; gap: 0; padding: 0; overflow: hidden; }
+.workshop-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(20px, 2.4vw, 32px) clamp(22px, 3vw, 40px); }
+.workshop-copy h2 { margin-bottom: 6px; font-size: clamp(1.5rem, 2.2vw, 2rem); }
+.workshop-copy .result-count { margin-bottom: 14px; }
+.workshop-copy .eyebrow { margin-bottom: 8px; }
+.workshop-copy .info-rows div { min-height: 42px; }
+.workshop-copy .info-rows { margin-bottom: 18px; }
+.workshop-media { position: relative; min-height: 240px; }
 .workshop-media img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 60%; }
 
 /* ---------- Footer ---------- */
