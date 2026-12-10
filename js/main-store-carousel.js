@@ -573,4 +573,21 @@
   if (currentSlot && timeline && timeline.scrollWidth > timeline.clientWidth) {
     timeline.scrollLeft = currentSlot.offsetLeft - timeline.offsetLeft - 8;
   }
+
+  /* Offers & news strip: on desktop it starts exactly where the search bar ends */
+  (function () {
+    var search = document.querySelector('#searchForm');
+    var inner = document.querySelector('.cat-nav-inner');
+    var strip = document.querySelector('.news-marquee');
+    if (!search || !inner || !strip) return;
+    function alignStrip() {
+      if (window.matchMedia('(max-width: 900px)').matches) { strip.style.removeProperty('flex-basis'); return; }
+      var w = inner.getBoundingClientRect().right - search.getBoundingClientRect().right;
+      var pad = parseFloat(getComputedStyle(inner).paddingRight) || 0;
+      strip.style.flexBasis = Math.max(260, Math.round(w - pad)) + 'px';
+    }
+    alignStrip();
+    window.addEventListener('resize', alignStrip);
+    window.addEventListener('load', alignStrip);
+  })();
 })();

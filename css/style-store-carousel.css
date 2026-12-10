@@ -385,7 +385,7 @@ button { cursor: pointer; }
    Responsive
    ========================================================== */
 /* offers & news marquee (replaces the page links on the right of the menu row) */
-.news-marquee { flex: 0 1 46%; min-width: 0; display: flex; align-items: center; gap: 12px; }
+.news-marquee { flex: 0 0 46%; min-width: 0; margin-left: auto; display: flex; align-items: center; gap: 12px; }
 .news-tag { flex: none; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: var(--text); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
 .news-window { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .news-move { display: flex; width: max-content; animation: news-scroll 40s linear infinite; }
