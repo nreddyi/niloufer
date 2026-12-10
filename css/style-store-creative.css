@@ -120,10 +120,9 @@ button { cursor: pointer; }
 .cart-label { font-weight: 600; font-variant-numeric: tabular-nums; }
 .cat-nav { border-top: 1px solid var(--line); }
 .cat-nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.cat-links, .page-links { display: flex; gap: clamp(14px, 2vw, 28px); }
+.cat-links { display: flex; gap: clamp(14px, 2vw, 28px); }
 .cat-nav a { display: inline-flex; align-items: center; min-height: 46px; font-size: 0.92rem; font-weight: 500; color: var(--body); white-space: nowrap; background: linear-gradient(var(--accent), var(--accent)) no-repeat left 82% / 0 2px; transition: background-size .25s ease, color .15s ease; }
 .cat-nav a:hover { color: var(--text); background-size: 100% 2px; }
-.page-links a { color: var(--muted); }
 
 /* ---------- Hero: best sellers ----------
    Full width, full screen height (minus the header). Each slide
@@ -425,6 +424,28 @@ button { cursor: pointer; }
 /* ==========================================================
    Responsive
    ========================================================== */
+/* offers & news marquee (replaces the page links on the right of the menu row) */
+.news-marquee { flex: 0 1 46%; min-width: 0; display: flex; align-items: center; gap: 12px; }
+.news-tag { flex: none; padding: 3px 10px; border-radius: 999px; background: var(--accent); color: var(--text); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.news-window { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.news-move { display: flex; width: max-content; animation: news-scroll 40s linear infinite; }
+.news-marquee:hover .news-move, .news-marquee:focus-within .news-move { animation-play-state: paused; }
+.news-track { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
+.news-track li { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding-right: 36px; font-size: 0.88rem; color: var(--body); white-space: nowrap; }
+.news-track s { color: var(--muted); }
+.news-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+@keyframes news-scroll { to { transform: translateX(-50%); } }
+@media (max-width: 900px) {
+  .cat-nav-inner { flex-wrap: wrap; row-gap: 0; }
+  .news-marquee { flex: 1 1 100%; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter); border-top: 1px solid var(--line); }
+  .news-track li { min-height: 38px; font-size: 0.82rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .news-move { animation: none; }
+  .news-window { overflow-x: auto; }
+  .news-track[aria-hidden="true"] { display: none; }
+}
+
 @media (max-width: 1180px) {
   .slide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; align-items: end; row-gap: 12px; }
   .slide-pack { grid-column: 1 / -1; grid-row: 1; align-self: stretch; }
@@ -432,7 +453,6 @@ button { cursor: pointer; }
   .slide-pack img.is-wide { width: min(74vw, 64vh, 640px); height: auto; }
   .slide-info { grid-column: 1; grid-row: 2; }
   .slide-buy { grid-column: 2; grid-row: 2; align-self: end; }
-  .page-links { display: none; }
   .menu-btn { display: inline-flex; }
   .rail { --per: 2.3; }
   .rail-gifts { --per: 3; }
