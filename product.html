@@ -9,8 +9,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style-product.css?v=1">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="css/style-product.css?v=2">
+  <script>document.documentElement.classList.add('js');
+  /* opened from the saffron-header option: match its header */
+  if (/[?&]home=carousel-2\b/.test(location.search)) document.documentElement.classList.add('home-carousel-2');</script>
 </head>
 <body>
 <!-- Product option A (product.html): own stylesheet css/style-product.css and script js/main-product.js -->
@@ -36,7 +38,7 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
 
-    <a class="logo" href="#" aria-label="Café Niloufer home">
+    <a class="logo" data-home href="index-store-carousel.html" aria-label="Café Niloufer home">
       <img src="images/logo.png" data-remote="logo_360x_3a3f6a04-b109-4e88-97f9-b49ac4675c0d.png" data-w="360" alt="Café Niloufer" width="150" height="83">
     </a>
 
@@ -93,7 +95,7 @@
      then reviews and related products. Data: live store, Dec 2026.
      ====================================================== -->
 <nav class="wrap crumbs" aria-label="Breadcrumb">
-  <ol><li><a href="#">Home</a></li><li><a href="#">Tea Powder</a></li><li aria-current="page">Niloufer Platinum Tea Powder</li></ol>
+  <ol><li><a data-home href="index-store-carousel.html">Home</a></li><li><a href="#">Tea Powder</a></li><li aria-current="page">Niloufer Platinum Tea Powder</li></ol>
 </nav>
 
 <section class="wrap pdp" id="product">
@@ -225,10 +227,10 @@
     </div>
     <ul class="rail" id="relatedRail" tabindex="0" aria-label="You may also like">
       <li class="product" data-price="160" data-name="Niloufer Double Delight Tea Powder">
-        <a class="product-media" href="#"><img src="images/tea-double-delight.webp" data-remote="Niloufer_Double_Delight_Tea_Powder.webp" alt="Niloufer Double Delight Tea Powder" loading="lazy" width="600" height="600"></a>
+        <a class="product-media" href="product.html" data-keep-home><img src="images/tea-double-delight.webp" data-remote="Niloufer_Double_Delight_Tea_Powder.webp" alt="Niloufer Double Delight Tea Powder" loading="lazy" width="600" height="600"></a>
         <div class="product-info">
           <p class="product-cat">Tea powder</p>
-          <h3><a href="#">Niloufer Double Delight Tea Powder</a></h3>
+          <h3><a href="product.html" data-keep-home>Niloufer Double Delight Tea Powder</a></h3>
           <p class="product-meta">1 review</p>
           <p class="product-price"><b>₹160</b></p>
         </div>
@@ -237,10 +239,10 @@
         </div>
       </li>
       <li class="product" data-price="160" data-name="Niloufer Supreme Tea Powder">
-        <a class="product-media" href="#"><img src="images/tea-supreme.webp" data-remote="Niloufer_Supreme_Tea_Powder_front.webp" alt="Niloufer Supreme Tea Powder" loading="lazy" width="600" height="600"></a>
+        <a class="product-media" href="product.html" data-keep-home><img src="images/tea-supreme.webp" data-remote="Niloufer_Supreme_Tea_Powder_front.webp" alt="Niloufer Supreme Tea Powder" loading="lazy" width="600" height="600"></a>
         <div class="product-info">
           <p class="product-cat">Tea powder</p>
-          <h3><a href="#">Niloufer Supreme Tea Powder</a></h3>
+          <h3><a href="product.html" data-keep-home>Niloufer Supreme Tea Powder</a></h3>
           <p class="product-meta">&nbsp;</p>
           <p class="product-price"><b>₹160</b></p>
         </div>
@@ -249,10 +251,10 @@
         </div>
       </li>
       <li class="product" data-price="570" data-name="Platinum Tea Powder with Osmania &amp; Fruit Biscuits Combo">
-        <a class="product-media" href="#"><img src="images/combo-platinum.png" data-remote="Combo2_Final.png" alt="Platinum Tea Powder with Osmania &amp; Fruit Biscuits Combo" loading="lazy" width="600" height="600"><span class="badge">Save ₹60</span></a>
+        <a class="product-media" href="product.html" data-keep-home><img src="images/combo-platinum.png" data-remote="Combo2_Final.png" alt="Platinum Tea Powder with Osmania &amp; Fruit Biscuits Combo" loading="lazy" width="600" height="600"><span class="badge">Save ₹60</span></a>
         <div class="product-info">
           <p class="product-cat">Combo</p>
-          <h3><a href="#">Platinum Tea Powder with Osmania &amp; Fruit Biscuits Combo</a></h3>
+          <h3><a href="product.html" data-keep-home>Platinum Tea Powder with Osmania &amp; Fruit Biscuits Combo</a></h3>
           <p class="product-meta">&nbsp;</p>
           <p class="product-price"><b>₹570</b> <s>₹630</s></p>
         </div>
@@ -261,10 +263,10 @@
         </div>
       </li>
       <li class="product" data-price="520" data-name="Supreme / Double Delight Tea Powder with Osmania &amp; Fruit Biscuits Combo">
-        <a class="product-media" href="#"><img src="images/combo-supreme.png" data-remote="Combo3_supreme.png" alt="Supreme / Double Delight Tea Powder with Osmania &amp; Fruit Biscuits Combo" loading="lazy" width="600" height="600"><span class="badge">Save ₹60</span></a>
+        <a class="product-media" href="product.html" data-keep-home><img src="images/combo-supreme.png" data-remote="Combo3_supreme.png" alt="Supreme / Double Delight Tea Powder with Osmania &amp; Fruit Biscuits Combo" loading="lazy" width="600" height="600"><span class="badge">Save ₹60</span></a>
         <div class="product-info">
           <p class="product-cat">Combo</p>
-          <h3><a href="#">Supreme / Double Delight Tea Powder with Osmania &amp; Fruit Biscuits Combo</a></h3>
+          <h3><a href="product.html" data-keep-home>Supreme / Double Delight Tea Powder with Osmania &amp; Fruit Biscuits Combo</a></h3>
           <p class="product-meta">&nbsp;</p>
           <p class="product-price"><b>₹520</b> <s>₹580</s></p>
         </div>
@@ -273,10 +275,10 @@
         </div>
       </li>
       <li class="product" data-price="300" data-name="Osmania and Tea Powders Combo">
-        <a class="product-media" href="#"><img src="images/combo-osmania-tea.png" data-remote="Combo1_option1.png" alt="Osmania and Tea Powders Combo" loading="lazy" width="600" height="600"><span class="badge">Save ₹20</span></a>
+        <a class="product-media" href="product.html" data-keep-home><img src="images/combo-osmania-tea.png" data-remote="Combo1_option1.png" alt="Osmania and Tea Powders Combo" loading="lazy" width="600" height="600"><span class="badge">Save ₹20</span></a>
         <div class="product-info">
           <p class="product-cat">Combo</p>
-          <h3><a href="#">Osmania and Tea Powders Combo</a></h3>
+          <h3><a href="product.html" data-keep-home>Osmania and Tea Powders Combo</a></h3>
           <p class="product-meta">&nbsp;</p>
           <p class="product-price"><b>₹300</b> <s>₹320</s></p>
         </div>
@@ -285,10 +287,10 @@
         </div>
       </li>
       <li class="product" data-price="60" data-name="Osmania Biscuits Classic">
-        <a class="product-media" href="#"><img src="images/osmania-biscuits.webp" data-remote="p0qzdfdmgume7hkc4ddv.webp" alt="Osmania Biscuits Classic" loading="lazy" width="600" height="600"></a>
+        <a class="product-media" href="product.html" data-keep-home><img src="images/osmania-biscuits.webp" data-remote="p0qzdfdmgume7hkc4ddv.webp" alt="Osmania Biscuits Classic" loading="lazy" width="600" height="600"></a>
         <div class="product-info">
           <p class="product-cat">Biscuits</p>
-          <h3><a href="#">Osmania Biscuits Classic</a></h3>
+          <h3><a href="product.html" data-keep-home>Osmania Biscuits Classic</a></h3>
           <p class="product-meta">7 reviews</p>
           <p class="product-price"><b>₹60</b></p>
         </div>
@@ -413,6 +415,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/main-product.js?v=1"></script>
+<script src="js/main-product.js?v=2"></script>
 </body>
 </html>

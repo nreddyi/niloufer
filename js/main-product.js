@@ -340,3 +340,11 @@
     });
   }
 })();
+
+/* Home links: product.html serves both carousel options. Opened with
+   ?home=carousel-2 it links home to that option and keeps the flag. */
+(function () {
+  if (!/[?&]home=carousel-2\b/.test(location.search)) return;
+  document.querySelectorAll('a[data-home]').forEach(function (a) { a.href = 'index-store-carousel-2.html'; });
+  document.querySelectorAll('a[data-keep-home]').forEach(function (a) { a.href = 'product.html?home=carousel-2'; });
+})();

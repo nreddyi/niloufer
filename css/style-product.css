@@ -667,3 +667,30 @@ button { cursor: pointer; }
 /* buy row: keep the quantity box compact on phones */
 .buy-actions .qty, .panel-actions .qty { flex: none; width: auto; }
 .buy-actions .btn, .panel-actions .btn { min-width: 0; }
+
+/* ==========================================================
+   Opened from index-store-carousel-2: saffron header (#F9B231)
+   ========================================================== */
+.home-carousel-2 .site-header { background: #F9B231; border-bottom-color: rgba(23, 19, 15, .12); }
+.home-carousel-2 .cat-nav { border-top-color: rgba(23, 19, 15, .14); }
+.home-carousel-2 .search { background: #fff; border-color: rgba(23, 19, 15, .14); }
+.home-carousel-2 .search:focus-within { border-color: var(--text); }
+.home-carousel-2 .search input::placeholder { color: #6e665e; }
+.home-carousel-2 .search-btn { border-left-color: rgba(23, 19, 15, .12); }
+.home-carousel-2 .search-btn:hover { background: var(--surface); }
+.home-carousel-2 .head-action { color: var(--text); }
+.home-carousel-2 .head-action:hover { background: rgba(255, 255, 255, .35); }
+.home-carousel-2 .cart-btn { background: #fff; border-color: rgba(23, 19, 15, .14); }
+.home-carousel-2 .cart-btn:hover { background: #fff; border-color: var(--text); }
+.home-carousel-2 .cart-count { background: var(--text); color: #fff; }
+.home-carousel-2 .cat-nav a { color: var(--text); }
+.home-carousel-2 .cat-nav a:hover { border-color: var(--text); }
+.home-carousel-2 .news-tag { background: var(--text); color: #fff; }
+.home-carousel-2 .news-track li { color: var(--text); }
+.home-carousel-2 .news-track s { color: rgba(23, 19, 15, .6); }
+.home-carousel-2 .news-dot { background: var(--text); }
+.home-carousel-2 .menu-btn { color: var(--text); }
+@media (max-width: 900px) {
+  .home-carousel-2 .news-marquee { border-top-color: rgba(23, 19, 15, .14); }
+}
+
