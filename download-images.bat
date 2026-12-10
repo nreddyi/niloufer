@@ -55,6 +55,16 @@ echo saved images\banner-tearoom.webp
 curl -L -s -S -o "images\banner-order.webp" "https://cafeniloufer.com/cdn/shop/files/ONLINE_ORDER.webp?width=1920"
 echo saved images\banner-order.webp
 
+rem product page gallery
+curl -L -s -S -o "images\platinum-back.webp" "https://cafeniloufer.com/cdn/shop/files/Niloufer_Platinum_Tea_Powder_back.webp?width=1200"
+echo saved images\platinum-back.webp
+curl -L -s -S -o "images\platinum-right.webp" "https://cafeniloufer.com/cdn/shop/files/Niloufer_Platinum_Tea_Powder_right.webp?width=1200"
+echo saved images\platinum-right.webp
+curl -L -s -S -o "images\platinum-left.webp" "https://cafeniloufer.com/cdn/shop/files/Niloufer_Platinum_Tea_Powder_left.webp?width=1200"
+echo saved images\platinum-left.webp
+curl -L -s -S -o "images\platinum-fop.jpg" "https://cafeniloufer.com/cdn/shop/files/PT_FOP_9d2d446c-66fd-48d3-82fe-a14f9cb094f1.jpg?width=1200"
+echo saved images\platinum-fop.jpg
+
 echo.
 echo Done. Open index.html.
 pause
