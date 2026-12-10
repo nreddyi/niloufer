@@ -427,4 +427,58 @@
   });
 
   renderCart();
+
+  /* ----------------------------------------------------------
+     8. Chai through the day: mark the moment for the current
+        Hyderabad time (Asia/Kolkata), whatever the visitor's zone
+     ---------------------------------------------------------- */
+  var slotsEls = Array.prototype.slice.call(document.querySelectorAll('#teaTimeline .slot'));
+  var clockNow = document.getElementById('clockNow');
+
+  function hyderabadNow() {
+    try {
+      var parts = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: false }).formatToParts(new Date());
+      var h = 0, m = 0;
+      parts.forEach(function (p) { if (p.type === 'hour') h = Number(p.value) % 24; if (p.type === 'minute') m = Number(p.value); });
+      return { h: h, m: m };
+    } catch (e) {
+      var d = new Date();
+      return { h: d.getHours(), m: d.getMinutes() };
+    }
+  }
+
+  function updateTimeline() {
+    if (!slotsEls.length) return;
+    var now = hyderabadNow();
+    var hour = now.h + now.m / 60;
+    var h12 = now.h % 12 || 12;
+    clockNow.textContent = h12 + ':' + (now.m < 10 ? '0' : '') + now.m + (now.h < 12 ? ' AM' : ' PM');
+
+    var starts = slotsEls.map(function (s) { return Number(s.dataset.start); });
+    var activeIndex = -1;
+    starts.forEach(function (start, i) { if (hour >= start) activeIndex = i; });
+    var label = 'Now';
+    if (activeIndex === -1) { activeIndex = 0; label = 'Up next'; } /* before the first moment */
+    if (activeIndex === slotsEls.length - 1 && hour >= 22) { activeIndex = 0; label = 'Tomorrow'; } /* late night */
+
+    slotsEls.forEach(function (slot, i) {
+      var on = i === activeIndex;
+      var flag = slot.querySelector('.slot-flag');
+      slot.classList.toggle('is-now', on);
+      slot.classList.toggle('is-past', label === 'Now' && i < activeIndex);
+      flag.hidden = !on;
+      flag.textContent = on ? label : '';
+      if (on) { slot.setAttribute('aria-current', 'time'); } else { slot.removeAttribute('aria-current'); }
+    });
+    return slotsEls[activeIndex];
+  }
+
+  var currentSlot = updateTimeline();
+  setInterval(updateTimeline, 60000);
+
+  /* bring the current moment into view where the timeline scrolls sideways */
+  var timeline = document.getElementById('teaTimeline');
+  if (currentSlot && timeline && timeline.scrollWidth > timeline.clientWidth) {
+    timeline.scrollLeft = currentSlot.offsetLeft - timeline.offsetLeft - 8;
+  }
 })();
