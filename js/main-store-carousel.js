@@ -635,4 +635,19 @@
     }, { threshold: [0, 0.6] });
     cards.forEach(function (c) { io.observe(c); });
   })();
+
+  /* About video: swap the YouTube thumbnail for the player on click */
+  document.querySelectorAll('.about-video[data-yt]').forEach(function (box) {
+    var btn = box.querySelector('.yt-facade');
+    btn.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.yt + '?autoplay=1&rel=0';
+      f.title = btn.getAttribute('aria-label').replace('Play video: ', '');
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.allowFullscreen = true;
+      btn.replaceWith(f);
+      f.focus();
+    });
+  });
 })();

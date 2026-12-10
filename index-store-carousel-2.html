@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style-store-carousel-2.css?v=20261210k">
+  <link rel="stylesheet" href="css/style-store-carousel-2.css?v=20261210v">
   <script>document.documentElement.classList.add('js');</script>
 <script>try{sessionStorage.setItem('niloHome',location.pathname.split('/').pop()||'index.html')}catch(e){}</script>
 </head>
@@ -587,12 +587,18 @@
 
 
 <!-- ======================================================
-     SECTION: about strip   (Shopify: sections/image-with-text.liquid)
+     SECTION: about strip   (Shopify: sections/video-with-text.liquid)
+     Brand video from the Café Niloufer YouTube channel; the player loads on click.
      ====================================================== -->
 <section class="section">
   <div class="wrap about">
-    <div class="about-media">
-      <img src="images/cafe-storefront.webp" alt="Café Niloufer storefront at night, with the lit Niloufer sign" loading="lazy" width="1142" height="960">
+    <div class="about-media about-video" data-yt="UlrxLzHDkz0">
+      <button type="button" class="yt-facade" aria-label="Play video: Mana Hyderabadi Chai Mana Intlo || #CafeNiloufer Platinum Tea Powder">
+        <img src="https://i.ytimg.com/vi/UlrxLzHDkz0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+        <span class="yt-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        <span class="yt-caption">Mana Hyderabadi Chai Mana Intlo · Café Niloufer</span>
+      </button>
+      <a class="yt-link" href="https://www.youtube.com/watch?v=UlrxLzHDkz0" target="_blank" rel="noopener">Watch on YouTube</a>
     </div>
     <div class="about-copy">
       <p class="eyebrow eyebrow-dark">About Café Niloufer</p>
@@ -920,6 +926,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/main-store-carousel-2.js?v=20261210a"></script>
+<script src="js/main-store-carousel-2.js?v=20261210v"></script>
 </body>
 </html>
