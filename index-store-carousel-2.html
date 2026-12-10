@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style-store-carousel-2.css?v=20261210v">
+  <link rel="stylesheet" href="css/style-store-carousel-2.css?v=20261210w">
   <script>document.documentElement.classList.add('js');</script>
 <script>try{sessionStorage.setItem('niloHome',location.pathname.split('/').pop()||'index.html')}catch(e){}</script>
 </head>
@@ -588,16 +588,15 @@
 
 <!-- ======================================================
      SECTION: about strip   (Shopify: sections/video-with-text.liquid)
-     Brand video from the Café Niloufer YouTube channel; the player loads on click.
+     Café Niloufer YouTube video: plays muted by itself while on screen, no YouTube controls or captions; speaker button for sound.
      ====================================================== -->
 <section class="section">
   <div class="wrap about">
     <div class="about-media about-video" data-yt="cfvaTCQNEZI">
-      <button type="button" class="yt-facade" aria-label="Play video: Fathers hold a special place in everyone&#39;s heart. Wishing a very Happy Father&#39;s Day">
-        <img src="https://i.ytimg.com/vi/cfvaTCQNEZI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
-        <span class="yt-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-        <span class="yt-caption">Happy Father&#39;s Day · Café Niloufer</span>
-      </button>
+      <div class="yt-frame">
+        <img class="yt-poster" src="https://i.ytimg.com/vi/cfvaTCQNEZI/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+        <button type="button" class="yt-sound" aria-pressed="false" aria-label="Turn sound on"><svg class="ico-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/></svg><svg class="ico-sound" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
+      </div>
       <a class="yt-link" href="https://www.youtube.com/watch?v=cfvaTCQNEZI" target="_blank" rel="noopener">Watch on YouTube</a>
     </div>
     <div class="about-copy">
@@ -926,6 +925,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/main-store-carousel-2.js?v=20261210v"></script>
+<script src="js/main-store-carousel-2.js?v=20261210w"></script>
 </body>
 </html>

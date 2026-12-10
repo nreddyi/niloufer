@@ -636,18 +636,50 @@
     cards.forEach(function (c) { io.observe(c); });
   })();
 
-  /* About video: swap the YouTube thumbnail for the player on click */
+  /* About video: muted autoplay loop while on screen, no YouTube UI.
+     Sound button talks to the player through the iframe API messages. */
   document.querySelectorAll('.about-video[data-yt]').forEach(function (box) {
-    var btn = box.querySelector('.yt-facade');
-    btn.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.yt + '?autoplay=1&rel=0';
-      f.title = btn.getAttribute('aria-label').replace('Play video: ', '');
-      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      f.allowFullscreen = true;
-      btn.replaceWith(f);
-      f.focus();
+    var id = box.dataset.yt;
+    var frame = box.querySelector('.yt-frame');
+    var sound = box.querySelector('.yt-sound');
+    var iframe = null;
+    function cmd(func, args) {
+      if (iframe && iframe.contentWindow) {
+        iframe.contentWindow.postMessage(JSON.stringify({ event: 'command', func: func, args: args || [] }), '*');
+      }
+    }
+    function load() {
+      if (iframe) return;
+      iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + id +
+        '?autoplay=1&mute=1&loop=1&playlist=' + id +
+        '&controls=0&disablekb=1&fs=0&rel=0&playsinline=1&modestbranding=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1';
+      iframe.title = 'Café Niloufer video';
+      iframe.setAttribute('tabindex', '-1');
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.addEventListener('load', function () {
+        setTimeout(function () { frame.classList.add('is-ready'); }, 1200);
+        cmd('unloadModule', ['captions']);
+        cmd('unloadModule', ['cc']);
+      });
+      frame.insertBefore(iframe, sound);
+    }
+    sound.addEventListener('click', function () {
+      var on = sound.getAttribute('aria-pressed') !== 'true';
+      load();
+      cmd(on ? 'unMute' : 'mute');
+      if (on) cmd('playVideo');
+      sound.setAttribute('aria-pressed', String(on));
+      sound.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
     });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { load(); cmd('playVideo'); } else if (iframe) { cmd('pauseVideo'); }
+        });
+      }, { rootMargin: '200px 0px' }).observe(frame);
+    } else { load(); }
   });
 })();
