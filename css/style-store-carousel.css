@@ -536,3 +536,9 @@ button { cursor: pointer; }
   .hseg.is-active i::after { width: 100%; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Desktop only: larger logo */
+@media (min-width: 901px) {
+  .logo img { width: 140px; }
+  .header-main { padding-block: 6px; }
+}

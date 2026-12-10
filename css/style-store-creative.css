@@ -603,3 +603,9 @@ button { cursor: pointer; }
   .ticker-track { width: auto; }
   .ticker p + p { display: none; }
 }
+
+/* Desktop only: larger logo */
+@media (min-width: 901px) {
+  .logo img { width: 140px; }
+  .header-main { padding-block: 6px; }
+}

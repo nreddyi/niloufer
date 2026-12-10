@@ -563,3 +563,9 @@ button { cursor: pointer; }
 @media (max-width: 900px) {
   .news-marquee { border-top-color: rgba(23, 19, 15, .14); }
 }
+
+/* Desktop only: larger logo */
+@media (min-width: 901px) {
+  .logo img { width: 140px; }
+  .header-main { padding-block: 6px; }
+}
