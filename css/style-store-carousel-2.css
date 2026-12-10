@@ -237,11 +237,13 @@ button { cursor: pointer; }
 .about-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--surface); }
 /* About: YouTube video. Plays muted by itself while on screen; no YouTube
    controls or captions. The cover image hides the player until it is playing,
-   and the player is scaled a little so YouTube's edge overlays are cropped. */
+   and the player is taller than the frame so YouTube's overlays are cropped. */
 .about:has(.about-video) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
 .about-video { position: relative; }
 .yt-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: #17130f; }
-.yt-frame > div, .yt-frame iframe { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; border: 0; transform: translate(-50%, -50%) scale(1.1); pointer-events: none; }
+/* the player is 180px taller than the frame: the video fills the frame and
+   YouTube's title bar (top) and logo bar (bottom) sit in the hidden strips */
+.yt-frame > div, .yt-frame iframe { position: absolute; left: 0; top: 50%; width: 100%; height: calc(100% + 180px); border: 0; transform: translateY(-50%); pointer-events: none; }
 .yt-poster { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .8s ease; }
 .yt-frame.is-playing .yt-poster { opacity: 0; pointer-events: none; }
 .yt-sound { position: absolute; z-index: 2; right: 12px; bottom: 12px; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: rgba(23, 19, 15, .55); color: #fff; backdrop-filter: blur(6px); cursor: pointer; }
