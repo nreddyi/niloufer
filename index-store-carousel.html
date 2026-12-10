@@ -612,22 +612,25 @@
 
 <!-- ======================================================
      SECTION: tea workshop   (Shopify: sections/workshop.liquid)
-     Background photo: the Niloufer tea room (images/tea-room-workshop.webp)
-     under a dark gradient so the text stays readable.
+     Text on the left, tea room photo on the right (phones: photo on top).
      ====================================================== -->
 <section class="section section-tight-bottom">
   <div class="wrap">
-    <div class="info-card workshop-card" style="background-image: url('images/tea-room-workshop.webp')">
-      <div>
+    <div class="info-card workshop-card">
+      <div class="workshop-copy">
+        <p class="eyebrow eyebrow-dark">Tea workshop</p>
         <h2>Niloufer Tea Workshop</h2>
         <p class="result-count">A hands-on session on tea blending, tasting and sourcing.</p>
+        <dl class="info-rows">
+          <div><dt>Registration</dt><dd>₹1,500</dd></div>
+          <div><dt>Time</dt><dd>12 PM</dd></div>
+          <div><dt>Next sessions</dt><dd class="todo">[Add upcoming dates]</dd></div>
+        </dl>
+        <a class="btn btn-dark" href="#">Reserve a seat</a>
       </div>
-      <dl class="info-rows">
-        <div><dt>Registration</dt><dd>₹1,500</dd></div>
-        <div><dt>Time</dt><dd>12 PM</dd></div>
-        <div><dt>Next sessions</dt><dd class="todo">[Add upcoming dates]</dd></div>
-      </dl>
-      <a class="btn btn-dark" href="#">Reserve a seat</a>
+      <div class="workshop-media">
+        <img src="images/tea-room-workshop.webp" alt="The Niloufer tea room with a round table set for a tea session" loading="lazy" width="860" height="400">
+      </div>
     </div>
   </div>
 </section>
