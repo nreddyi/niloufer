@@ -43,13 +43,12 @@
 
   /* ----------------------------------------------------------
      3. Hero slider
-     Product stage. Autoplays every 6s; pauses on hover / focus /
-     Pause button; arrows, side boxes, segments, keyboard and swipe.
+     Text left, product right. Autoplays every 6s; pauses on hover /
+     focus / Pause button; arrows, segments, keyboard and swipe.
      ---------------------------------------------------------- */
   if (slider) {
     var slides = slider.querySelectorAll('.slide');
     var packs = slider.querySelectorAll('.pack');
-    var words = slider.querySelectorAll('.stage-word');
     var segs = slider.querySelectorAll('.hseg');
     var nowEl = document.getElementById('stageNow');
     var pauseBtn = document.getElementById('sliderPause');
@@ -74,14 +73,11 @@
         } else { s.setAttribute('inert', ''); }
       });
       packs.forEach(function (p, i) {
-        var pos = i - current;
-        if (pos > count / 2) pos -= count;
-        if (pos < -count / 2) pos += count;
-        p.dataset.pos = String(pos);
-        p.tabIndex = Math.abs(pos) === 1 ? 0 : -1;
-        p.setAttribute('aria-hidden', String(Math.abs(pos) !== 1));
+        var was = p.classList.contains('is-active');
+        p.classList.toggle('is-active', i === current);
+        p.classList.toggle('is-leaving', was && i !== current);
+        if (i !== current && !was) p.classList.remove('is-leaving');
       });
-      words.forEach(function (w, i) { w.classList.toggle('is-active', i === current); });
       segs.forEach(function (g, i) {
         g.classList.toggle('is-active', i === current);
         g.classList.toggle('is-done', i < current);
@@ -108,7 +104,6 @@
     slider.querySelectorAll('.stage-arrow').forEach(function (btn) {
       btn.addEventListener('click', function () { show(current + Number(btn.dataset.dir)); });
     });
-    packs.forEach(function (p, i) { p.addEventListener('click', function () { if (i !== current) show(i); }); });
     segs.forEach(function (g, i) { g.addEventListener('click', function () { show(i); }); });
     pauseBtn.addEventListener('click', function () { userPaused = !userPaused; syncPauseBtn(); start(); });
     slider.addEventListener('mouseenter', function () { hovering = true; start(); });
