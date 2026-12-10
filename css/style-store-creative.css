@@ -124,6 +124,8 @@ button { cursor: pointer; }
 .slide-pack::before { content: ""; position: absolute; width: min(88%, 62vh); aspect-ratio: 1; border-radius: 50%; border: 1.5px dashed rgba(23, 19, 15, .2); animation: spin 60s linear infinite; }
 .slide-pack img { position: relative; width: auto; max-width: 100%; height: min(64vh, 640px); object-fit: contain; filter: drop-shadow(0 34px 40px rgba(23, 19, 15, .3)); opacity: 0; transform: translateY(40px) scale(.92) rotate(-6deg); transition: opacity .7s ease, transform 1s cubic-bezier(.2, .7, .2, 1); }
 .slide.is-active .slide-pack img { opacity: 1; transform: none; transition-delay: .1s; }
+/* landscape biscuit boxes: size by width */
+.slide-pack img.is-wide { flex: none; width: min(38vw, 720px); height: auto; max-width: none; }
 
 .slide-info, .slide-buy { position: relative; z-index: 2; grid-row: 1; opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
 .slide-info { grid-column: 1; }
@@ -408,6 +410,7 @@ button { cursor: pointer; }
   .slide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; align-items: end; row-gap: 12px; }
   .slide-pack { grid-column: 1 / -1; grid-row: 1; align-self: stretch; }
   .slide-pack img { height: min(52vh, 560px); }
+  .slide-pack img.is-wide { width: min(74vw, 64vh, 640px); height: auto; }
   .slide-info { grid-column: 1; grid-row: 2; }
   .slide-buy { grid-column: 2; grid-row: 2; align-self: end; }
   .primary-nav { display: none; }
@@ -448,6 +451,7 @@ button { cursor: pointer; }
   .slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; padding-bottom: 20px; }
   .slide-word { top: 34%; font-size: 34vw; }
   .slide-pack img { height: min(40vh, 360px); }
+  .slide-pack img.is-wide { width: min(92vw, 420px); height: auto; }
   .slide-pack::before { width: min(80%, 40vh); }
   .slide-info, .slide-buy { grid-column: 1; }
   .slide-buy { grid-row: 3; justify-self: stretch; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
