@@ -334,7 +334,7 @@ button { cursor: pointer; }
 .statement em { font-size: 1.08em; color: var(--body); }
 .about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(28px, 5vw, 80px); }
 .about-media { position: relative; isolation: isolate; }
-.about-media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 40% center; border-radius: 20px 20px 20px 120px; background: var(--surface); }
+.about-media img { width: 100%; aspect-ratio: 5 / 4; max-height: 460px; object-fit: cover; object-position: 40% 30%; border-radius: 20px 20px 20px 120px; background: var(--surface); }
 .about-media::after { content: ""; position: absolute; inset: -10px 10px 10px -10px; z-index: -1; border-radius: 24px 24px 24px 124px; border: 1.5px dashed var(--accent); }
 .about-copy .stats { margin-bottom: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
 .about-copy .stats div:first-child { padding-left: 0; }
