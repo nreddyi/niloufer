@@ -50,6 +50,7 @@
     var thumbs = $$('.thumb', hero);
     var nowEl = $('#slideNow');
     var pauseBtn = $('#sliderPause');
+    var win = $('.photo-window', hero);
     var DELAY = 6000;
     var current = 0, timer = null, userPaused = reduceMotion, hoverPaused = false;
     hero.style.setProperty('--slide-ms', DELAY + 'ms');
@@ -62,7 +63,10 @@
         el.setAttribute('aria-hidden', on ? 'false' : 'true');
         $$('a, button', el).forEach(function (f) { f.tabIndex = on ? 0 : -1; });
       });
-      imgs.forEach(function (el, k) { el.classList.toggle('is-active', k === current); });
+      imgs.forEach(function (el, k) {
+        el.classList.toggle('is-active', k === current);
+        if (k === current && el.dataset.bg && win) win.style.setProperty('--slide-bg', el.dataset.bg);
+      });
       thumbs.forEach(function (el, k) {
         el.classList.toggle('is-active', k === current);
         if (k === current) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
@@ -386,13 +390,15 @@
     cartLines.hidden = items === 0;
   }
   document.addEventListener('click', function (e) {
-    var btn = e.target.closest('.product .add-to-cart');
+    var btn = e.target.closest('.add-to-cart');
     if (!btn) return;
-    var card = btn.closest('.product');
+    var card = btn.closest('[data-name]');
+    if (!card) return;
     var input = $('.qty-input', card);
     var qty = input ? Math.max(1, parseInt(input.value, 10) || 1) : 1;
     var img = $('.product-media img', card);
-    addToCart(card.dataset.name, Number(card.dataset.price), img ? img.currentSrc || img.src : '', qty);
+    var src = img ? img.currentSrc || img.src : (card.dataset.img || '');
+    addToCart(card.dataset.name, Number(card.dataset.price), src, qty);
     if (input) input.value = 1;
     var label = btn.textContent;
     btn.classList.add('is-added');
