@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style-store-carousel.css?v=20261210c">
+  <link rel="stylesheet" href="css/style-store-carousel.css?v=20261210d">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -491,6 +491,96 @@
 </section>
 
 <!-- ======================================================
+     SECTION: gift picker   (Shopify: sections/gift-picker.liquid, gift-hampers)
+     Second gift layout: pick a box from the list on the right,
+     it shows large on the left with price, stock and Add to cart.
+     Budget chips filter the list.
+     ====================================================== -->
+<section class="section gift-picker" id="giftPicker">
+  <div class="wrap">
+    <div class="gp-head">
+      <div>
+        <p class="eyebrow eyebrow-dark">Treazures gift boxes</p>
+        <h2>Find the right gift box</h2>
+      </div>
+      <div class="gp-chips" role="group" aria-label="Filter by budget">
+        <button type="button" class="gp-chip is-active" data-band="all" aria-pressed="true">All</button>
+        <button type="button" class="gp-chip" data-band="low" aria-pressed="false">Under ₹1,000</button>
+        <button type="button" class="gp-chip" data-band="mid" aria-pressed="false">₹1,000 – ₹2,000</button>
+        <button type="button" class="gp-chip" data-band="high" aria-pressed="false">Above ₹2,000</button>
+      </div>
+    </div>
+
+    <div class="gp-layout">
+      <article class="gp-feature" id="gpFeature" data-name="Niloufer Delights Box" data-price="750" data-img="images/gift-delights.webp" aria-live="polite">
+        <div class="gp-media">
+          <img id="gpImg" src="images/gift-delights.webp" data-remote="DelightsBox_Hires_800x_1d683445-12c7-41b7-adcd-f24d6c4b3e09.webp" data-w="900" alt="Niloufer Delights Box" width="600" height="600">
+          <span class="badge badge-ok" id="gpBadge">In stock</span>
+        </div>
+        <div class="gp-info">
+          <p class="product-cat">Gift box</p>
+          <h3 class="gp-name" id="gpName">Niloufer Delights Box</h3>
+          <p class="gp-price" id="gpPrice">₹750</p>
+          <div class="gp-buy">
+            <button type="button" class="btn btn-primary add-to-cart" id="gpAdd">Add to cart</button>
+            <a class="btn btn-light" href="#">View details</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="gp-side">
+      <ul class="gp-list" aria-label="Gift boxes">
+        <li data-band="low"><button type="button" class="gp-item is-active" aria-pressed="true" data-name="Niloufer Delights Box" data-price="750" data-out="0">
+          <img src="images/gift-delights.webp" data-remote="DelightsBox_Hires_800x_1d683445-12c7-41b7-adcd-f24d6c4b3e09.webp" data-w="300" alt="" loading="lazy" width="120" height="120">
+          <span class="gp-item-name">Niloufer Delights Box</span>
+          <span class="gp-item-price">₹750</span>
+          <span class="gp-item-stock">In stock</span>
+        </button></li>
+        <li data-band="low"><button type="button" class="gp-item" aria-pressed="false" data-name="Niloufer Premium Cookies Box" data-price="400" data-out="1">
+          <img src="images/gift-premium-cookies.webp" data-remote="premco2.webp" data-w="300" alt="" loading="lazy" width="120" height="120">
+          <span class="gp-item-name">Niloufer Premium Cookies Box</span>
+          <span class="gp-item-price">₹400</span>
+          <span class="gp-item-stock is-out">Sold out</span>
+        </button></li>
+        <li data-band="mid"><button type="button" class="gp-item" aria-pressed="false" data-name="Niloufer Moments Box" data-price="1000" data-out="1">
+          <img src="images/gift-moments.webp" data-remote="moments1.webp" data-w="300" alt="" loading="lazy" width="120" height="120">
+          <span class="gp-item-name">Niloufer Moments Box</span>
+          <span class="gp-item-price">₹1,000</span>
+          <span class="gp-item-stock is-out">Sold out</span>
+        </button></li>
+        <li data-band="mid"><button type="button" class="gp-item" aria-pressed="false" data-name="Niloufer Mini Combo Box" data-price="1200" data-out="1">
+          <img src="images/gift-mini-combo.webp" data-remote="minic1.webp" data-w="300" alt="" loading="lazy" width="120" height="120">
+          <span class="gp-item-name">Niloufer Mini Combo Box</span>
+          <span class="gp-item-price">₹1,200</span>
+          <span class="gp-item-stock is-out">Sold out</span>
+        </button></li>
+        <li data-band="mid"><button type="button" class="gp-item" aria-pressed="false" data-name="Niloufer Signature Box" data-price="1500" data-out="1">
+          <img src="images/gift-signature.webp" data-remote="SignatureBox_Hires_800x_bc8c926b-0362-4656-8bd1-b0b54046f249.webp" data-w="300" alt="" loading="lazy" width="120" height="120">
+          <span class="gp-item-name">Niloufer Signature Box</span>
+          <span class="gp-item-price">₹1,500</span>
+          <span class="gp-item-stock is-out">Sold out</span>
+        </button></li>
+        <li data-band="high"><button type="button" class="gp-item" aria-pressed="false" data-name="Niloufer Flip Box" data-price="2800" data-out="1">
+          <img src="images/gift-flip.webp" data-remote="flip1.webp" data-w="300" alt="" loading="lazy" width="120" height="120">
+          <span class="gp-item-name">Niloufer Flip Box</span>
+          <span class="gp-item-price">₹2,800</span>
+          <span class="gp-item-stock is-out">Sold out</span>
+        </button></li>
+        <li data-band="high"><button type="button" class="gp-item" aria-pressed="false" data-name="Niloufer Hamper Box" data-price="3500" data-out="1">
+          <img src="images/gift-hamper.webp" data-remote="hamper1.webp" data-w="300" alt="" loading="lazy" width="120" height="120">
+          <span class="gp-item-name">Niloufer Hamper Box</span>
+          <span class="gp-item-price">₹3,500</span>
+          <span class="gp-item-stock is-out">Sold out</span>
+        </button></li>
+      </ul>
+      <p class="gp-empty" id="gpEmpty" hidden>No gift boxes in this budget right now.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ======================================================
      SECTION: about strip   (Shopify: sections/image-with-text.liquid)
      ====================================================== -->
 <section class="section">
@@ -747,6 +837,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/main-store-carousel.js?v=20261210c"></script>
+<script src="js/main-store-carousel.js?v=20261210d"></script>
 </body>
 </html>

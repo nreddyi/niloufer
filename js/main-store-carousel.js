@@ -130,6 +130,77 @@
   }
 
   /* ----------------------------------------------------------
+     3b. Gift picker: choose a box from the list, it shows large
+     on the left. Budget chips filter the list.
+     ---------------------------------------------------------- */
+  var gp = document.getElementById('giftPicker');
+  if (gp) {
+    var gpFeature = document.getElementById('gpFeature');
+    var gpImg = document.getElementById('gpImg');
+    var gpName = document.getElementById('gpName');
+    var gpPrice = document.getElementById('gpPrice');
+    var gpBadge = document.getElementById('gpBadge');
+    var gpAdd = document.getElementById('gpAdd');
+    var gpEmpty = document.getElementById('gpEmpty');
+    var gpItems = Array.prototype.slice.call(gp.querySelectorAll('.gp-item'));
+    var gpChips = gp.querySelectorAll('.gp-chip');
+
+    function pickGift(btn) {
+      gpItems.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      var thumb = btn.querySelector('img');
+      var src = thumb.currentSrc || thumb.src;
+      var out = btn.dataset.out === '1';
+      gpFeature.dataset.name = btn.dataset.name;
+      gpFeature.dataset.price = btn.dataset.price;
+      gpFeature.dataset.img = src;
+      gpImg.classList.add('is-swapping');
+      setTimeout(function () {
+        gpImg.src = src;
+        gpImg.alt = btn.dataset.name;
+        gpImg.classList.remove('is-swapping');
+      }, reduceMotion ? 0 : 180);
+      gpName.textContent = btn.dataset.name;
+      gpPrice.textContent = '₹' + Number(btn.dataset.price).toLocaleString('en-IN');
+      gpBadge.textContent = out ? 'Sold out' : 'In stock';
+      gpBadge.className = 'badge ' + (out ? 'badge-muted' : 'badge-ok');
+      gpAdd.disabled = out;
+      gpAdd.textContent = out ? 'Sold out' : 'Add to cart';
+    }
+    gpItems.forEach(function (b) {
+      b.addEventListener('click', function () {
+        pickGift(b);
+        /* phones: the big view is above the list, so bring it into view */
+        if (window.matchMedia('(max-width: 900px)').matches) {
+          gpFeature.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+    });
+    gpChips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        gpChips.forEach(function (c) {
+          var on = c === chip;
+          c.classList.toggle('is-active', on);
+          c.setAttribute('aria-pressed', String(on));
+        });
+        var band = chip.dataset.band;
+        var firstShown = null;
+        gpItems.forEach(function (b) {
+          var li = b.parentElement;
+          li.hidden = band !== 'all' && li.dataset.band !== band;
+          if (!li.hidden && !firstShown) firstShown = b;
+        });
+        gpEmpty.hidden = !!firstShown;
+        var active = gp.querySelector('.gp-item.is-active');
+        if (firstShown && (!active || active.parentElement.hidden)) pickGift(firstShown);
+      });
+    });
+  }
+
+  /* ----------------------------------------------------------
      4. Shop grid: category filter + sort + search
      All three work together on #productGrid.
      ---------------------------------------------------------- */
