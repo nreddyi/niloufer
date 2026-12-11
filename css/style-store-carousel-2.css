@@ -628,7 +628,7 @@ button { cursor: pointer; }
 @media (min-width: 901px) {
   /* photo height = nearly the full slider height, so the pouring scene reads large */
   .hero { --ph: min(calc(max(560px, 100svh - var(--chrome-h, 170px)) * .95), 1050px); }
-  .intro-art img { position: absolute; bottom: 0; height: var(--ph); width: auto; max-width: none; left: calc(100% - max(var(--gutter), (100% - var(--container)) / 2 + var(--gutter)) - var(--ph) * 6.336); }
+  .intro-art img { position: absolute; bottom: 0; height: var(--ph); width: auto; max-width: none; left: calc(100% - max(var(--gutter), (100% - var(--container)) / 2 + var(--gutter)) - var(--ph) * 6.3532); }
   /* photo now ends at the content edge (same line as the slider arrows), not the screen edge */
   .pack-person { visibility: hidden; }
   .hero.is-intro .stage-info { align-self: start; padding-top: clamp(28px, 10vh, 120px); }
@@ -649,7 +649,7 @@ button { cursor: pointer; }
   /* this slide only: text first, photo below */
   .hero.is-intro .stage-info { grid-row: 1; padding-bottom: 0; }
   .hero.is-intro .stage-packs { grid-row: 2; }
-  .pack-person .pp-wide { display: block; position: absolute; bottom: 0; height: 112cqh; width: auto; max-width: none; max-height: none; left: calc(50cqw - 112cqh * 5.869); object-fit: fill; }
+  .pack-person .pp-wide { display: block; position: absolute; bottom: 0; height: 112cqh; width: auto; max-width: none; max-height: none; left: calc(50cqw - 112cqh * 5.8852); object-fit: fill; }
 }
 /* slide 1 headline on one line on desktop */
 @media (min-width: 901px) {
