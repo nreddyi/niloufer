@@ -651,3 +651,9 @@ button { cursor: pointer; }
   .hero.is-intro .stage-packs { grid-row: 2; }
   .pack-person .pp-wide { display: block; position: absolute; bottom: 0; height: 112cqh; width: auto; max-width: none; max-height: none; left: calc(50cqw - 112cqh * 5.869); object-fit: fill; }
 }
+/* slide 1 headline on one line on desktop */
+@media (min-width: 901px) {
+  .slide-intro .stage-title { white-space: nowrap; max-width: none; font-size: clamp(2.4rem, 4.3vw, 5rem); }
+}
+/* news strip must shrink with the nav row (stopped an 18px sideways scroll around 900-940px) */
+.news-marquee { min-width: 0; flex-shrink: 1; }
