@@ -604,3 +604,13 @@ button { cursor: pointer; }
   .news-marquee { max-height: 60px; overflow: hidden; transition: max-height .3s ease, opacity .25s ease, border-color .3s ease; }
   .site-header.news-hidden .news-marquee { max-height: 0; opacity: 0; border-top-color: transparent; }
 }
+
+/* Slide 1 (carousel-2): "The Master Secret" with the tea-pouring photo.
+   The photo is bigger than the product boxes and sits on the bottom edge. */
+.pack-person { align-items: flex-end; }
+.pack-person img { height: 98%; max-height: none; width: auto; max-width: 100%; object-fit: contain; object-position: center bottom; filter: none; }
+.slide-intro .stage-title { font-size: clamp(2.6rem, 5vw, 5rem); }
+.stage-tag-lg { font-size: clamp(1.15rem, 1.6vw, 1.45rem); color: var(--text); }
+@media (max-width: 900px) {
+  .pack-person img { height: 104%; }
+}
