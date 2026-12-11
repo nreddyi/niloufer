@@ -69,6 +69,7 @@
         if (active) {
           s.removeAttribute('inert');
           slider.style.setProperty('--hero-bg', s.dataset.bg);
+          slider.classList.toggle('is-intro', s.classList.contains('slide-intro'));
           slider.style.setProperty('--hero-ink', s.dataset.ink);
         } else { s.setAttribute('inert', ''); }
       });

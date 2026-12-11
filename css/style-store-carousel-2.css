@@ -605,12 +605,40 @@ button { cursor: pointer; }
   .site-header.news-hidden .news-marquee { max-height: 0; opacity: 0; border-top-color: transparent; }
 }
 
-/* Slide 1 (carousel-2): "The Master Secret" with the tea-pouring photo.
-   The photo is bigger than the product boxes and sits on the bottom edge. */
+/* Slide 1 (carousel-2): "The Master Secret".
+   Dark chocolate gradient like the print ad. On desktop the photo sits on the
+   right and its table runs across the whole slider (images/hero-tea-table-wide.webp:
+   the photo with the table extended to the left and right). */
+.hero.is-intro { background: radial-gradient(ellipse 80% 90% at 68% 38%, #6a4535 0%, #4b2f25 45%, #2c1b15 100%); }
+.hero .stage { position: relative; z-index: 1; }
+.intro-art { position: absolute; inset: 0; z-index: 0; opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+.hero.is-intro .intro-art { opacity: 1; }
+.hero.is-intro .stage-disc { opacity: 0; }
+.stage-disc { transition: opacity .4s ease, background-color .8s ease; }
+.slide-intro .stage-eyebrow { background: rgba(255, 255, 255, .12); color: #fff; }
+.slide-intro .stage-title { color: #fff; font-size: clamp(2.6rem, 5vw, 5rem); }
+.slide-intro .stage-title em { background-image: linear-gradient(var(--accent), var(--accent)); }
+.stage-tag-lg { margin-bottom: 26px; font-size: clamp(1.2rem, 1.8vw, 1.7rem); font-weight: 600; color: var(--accent); }
+.slide-intro .btn-dark { background: var(--accent); color: var(--text); }
+.slide-intro .btn-dark:hover { background: var(--accent-hover, #eda41c); }
+.slide-intro .btn-light { background: transparent; border: 1px solid rgba(255, 255, 255, .55); color: #fff; }
+.slide-intro .btn-light:hover { background: rgba(255, 255, 255, .12); }
 .pack-person { align-items: flex-end; }
 .pack-person img { height: 98%; max-height: none; width: auto; max-width: 100%; object-fit: contain; object-position: center bottom; filter: none; }
-.slide-intro .stage-title { font-size: clamp(2.6rem, 5vw, 5rem); }
-.stage-tag-lg { font-size: clamp(1.15rem, 1.6vw, 1.45rem); color: var(--text); }
+@media (min-width: 901px) {
+  .hero { --ph: min(calc(0.86 * (100svh - var(--chrome-h, 170px))), 800px); }
+  .intro-art img { position: absolute; bottom: 0; height: var(--ph); width: auto; max-width: none; left: calc(100% - var(--ph) * 3.0945 - 2vw); }
+  .pack-person { visibility: hidden; }
+  .hero.is-intro .stage-info { align-self: start; padding-top: clamp(28px, 10vh, 120px); }
+}
+/* slider controls in light colours on this slide (they sit on the dark table edge) */
+.hero.is-intro .stage-count { color: rgba(255, 255, 255, .8); }
+.hero.is-intro .stage-count b { color: #fff; }
+.hero.is-intro .hseg i { background: rgba(255, 255, 255, .3); }
+.hero.is-intro .hseg i::after { background: #fff; }
+.hero.is-intro .hero-btn { background: rgba(23, 19, 15, .35); border-color: rgba(255, 255, 255, .4); color: #fff; }
+.hero.is-intro .hero-btn:hover { background: rgba(23, 19, 15, .55); }
 @media (max-width: 900px) {
-  .pack-person img { height: 104%; }
+  .intro-art { display: none; }
+  .pack-person img { height: 100%; }
 }
