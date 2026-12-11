@@ -620,3 +620,13 @@ button { cursor: pointer; }
   .home-carousel-2 .news-marquee { border-top-color: rgba(23, 19, 15, .14); }
 }
 
+
+/* Phones and small tablets: the header search bar is tucked away; a search
+   icon beside the cart opens it under the header row. */
+.search-toggle { display: none; }
+@media (max-width: 900px) {
+  .search-toggle { display: inline-flex; justify-content: center; width: 44px; padding: 0; }
+  .site-header form[role="search"] { display: none; }
+  .site-header.search-open form[role="search"] { display: flex; order: 5; flex: 1 1 100%; width: 100%; max-width: none; }
+  .site-header.search-open .search-toggle { background: rgba(23, 19, 15, .08); }
+}

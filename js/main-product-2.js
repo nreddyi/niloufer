@@ -346,3 +346,23 @@
     });
   }
 })();
+(function () {
+  /* Mobile search icon: shows / hides the header search bar */
+  (function () {
+    var header = document.querySelector('.site-header');
+    var toggle = header && header.querySelector('.search-toggle');
+    var form = header && header.querySelector('form[role="search"]');
+    if (!toggle || !form) return;
+    var input = form.querySelector('input');
+    if (!form.id) form.id = 'headerSearch';
+    toggle.setAttribute('aria-controls', form.id);
+    function set(open) {
+      header.classList.toggle('search-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close search' : 'Search');
+      if (open && input) input.focus();
+    }
+    toggle.addEventListener('click', function () { set(!header.classList.contains('search-open')); });
+    form.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); toggle.focus(); } });
+  })();
+})();
