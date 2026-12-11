@@ -626,8 +626,9 @@ button { cursor: pointer; }
 .pack-person { align-items: flex-end; }
 .pack-person img { height: 98%; max-height: none; width: auto; max-width: 100%; object-fit: contain; object-position: center bottom; filter: none; }
 @media (min-width: 901px) {
-  .hero { --ph: min(calc(0.86 * (100svh - var(--chrome-h, 170px))), 800px); }
-  .intro-art img { position: absolute; bottom: 0; height: var(--ph); width: auto; max-width: none; left: calc(100% - var(--ph) * 3.0945 - 2vw); }
+  /* photo height = nearly the full slider height, so the pouring scene reads large */
+  .hero { --ph: min(calc(max(560px, 100svh - var(--chrome-h, 170px)) * .95), 1050px); }
+  .intro-art img { position: absolute; bottom: 0; height: var(--ph); width: auto; max-width: none; left: calc(100% - var(--ph) * 6.336 + var(--ph) * .06); }
   .pack-person { visibility: hidden; }
   .hero.is-intro .stage-info { align-self: start; padding-top: clamp(28px, 10vh, 120px); }
 }
@@ -638,7 +639,11 @@ button { cursor: pointer; }
 .hero.is-intro .hseg i::after { background: #fff; }
 .hero.is-intro .hero-btn { background: rgba(23, 19, 15, .35); border-color: rgba(255, 255, 255, .4); color: #fff; }
 .hero.is-intro .hero-btn:hover { background: rgba(23, 19, 15, .55); }
+.pack-person .pp-wide { display: none; }
 @media (max-width: 900px) {
   .intro-art { display: none; }
-  .pack-person img { height: 100%; }
+  /* mobile: the same extended-table image, photo centred, table running edge to edge */
+  .pack-person { container-type: size; overflow: visible; }
+  .pack-person .pp-crop { display: none; }
+  .pack-person .pp-wide { display: block; position: absolute; bottom: 0; height: 112cqh; width: auto; max-width: none; max-height: none; left: calc(50cqw - 112cqh * 5.869); object-fit: fill; }
 }
