@@ -657,3 +657,7 @@ button { cursor: pointer; }
 }
 /* news strip must shrink with the nav row (stopped an 18px sideways scroll around 900-940px) */
 .news-marquee { min-width: 0; flex-shrink: 1; }
+/* slide 1 tagline is part of the headline message: never hidden on short phones */
+@media (max-width: 640px) and (max-height: 720px) {
+  .slide-intro .stage-tag-lg { display: block; margin-bottom: 12px; font-size: 1.05rem; }
+}
