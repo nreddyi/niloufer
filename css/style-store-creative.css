@@ -664,6 +664,9 @@ button { cursor: pointer; }
 @media (min-width: 1181px) {
   .hero { --ph: min(calc(max(580px, 100svh - var(--header-h)) * .9), 980px); }
   .intro-art img { left: calc(50% - var(--ph) * 5.8852); }
+  /* headline and buttons sit in the vertical middle of the slide */
+  .slide-intro .slide-info { align-self: center; padding-top: 0; }
+  .slide-intro .slide-buy { align-self: center; padding-top: 0; }
 }
 /* tablet: headline and buttons on top, photo centred below them */
 @media (min-width: 641px) and (max-width: 1180px) {
