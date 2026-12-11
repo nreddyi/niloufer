@@ -366,3 +366,33 @@
     form.addEventListener('keydown', function (e) { if (e.key === 'Escape') { set(false); toggle.focus(); } });
   })();
 })();
+
+/* Mobile: hide the Offers & news strip while scrolling down.
+   The header is sticky, so folding the strip shifts the page a little;
+   changes are ignored for a moment after each toggle so that shift is
+   not mistaken for the visitor scrolling back up. */
+(function () {
+  var header = document.querySelector('.site-header');
+  if (!header || !header.querySelector('.news-marquee')) return;
+  var mq = window.matchMedia('(max-width: 900px)');
+  var lastY = window.pageYOffset, ticking = false, lockUntil = 0;
+  function setHidden(h) {
+    if (header.classList.contains('news-hidden') === h) return;
+    header.classList.toggle('news-hidden', h);
+    lockUntil = Date.now() + 450;
+  }
+  function update() {
+    ticking = false;
+    var y = window.pageYOffset;
+    if (!mq.matches || y < 80) { setHidden(false); lastY = y; return; }
+    if (Date.now() < lockUntil) { lastY = y; return; }
+    if (y > lastY + 8) setHidden(true);
+    else if (y < lastY - 24) setHidden(false);
+    else return;
+    lastY = y;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }, { passive: true });
+  mq.addEventListener ? mq.addEventListener('change', update) : mq.addListener(update);
+})();

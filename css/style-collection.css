@@ -630,3 +630,10 @@ button { cursor: pointer; }
   .site-header.search-open form[role="search"] { display: flex; order: 5; flex: 1 1 100%; width: 100%; max-width: none; }
   .site-header.search-open .search-toggle { background: rgba(23, 19, 15, .08); }
 }
+
+/* Phones and small tablets: the Offers & news strip folds away while the
+   visitor scrolls down and comes back when they scroll up or reach the top. */
+@media (max-width: 900px) {
+  .news-marquee { max-height: 60px; overflow: hidden; transition: max-height .3s ease, opacity .25s ease, border-color .3s ease; }
+  .site-header.news-hidden .news-marquee { max-height: 0; opacity: 0; border-top-color: transparent; }
+}
