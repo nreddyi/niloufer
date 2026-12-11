@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style-store-carousel.css?v=20261211b">
+  <link rel="stylesheet" href="css/style-store-carousel.css?v=20261211t">
   <script>document.documentElement.classList.add('js');</script>
 <script>try{sessionStorage.setItem('niloHome',location.pathname.split('/').pop()||'index.html')}catch(e){}</script>
 </head>
@@ -97,12 +97,33 @@
      Each slide has its own background colour picked from its box,
      with a deeper disc of the same colour behind the product.
      ====================================================== -->
-<section class="hero" id="heroSlider" role="region" aria-roledescription="carousel" aria-label="Our products">
+<section class="hero is-intro" id="heroSlider" role="region" aria-roledescription="carousel" aria-label="Our products">
+  <!-- slide 1 art (desktop): photo with its table extended across the full width -->
+  <div class="intro-art" aria-hidden="true"><img src="images/hero-tea-sip-wide.webp" alt="" width="8520" height="1000"></div>
   <div class="wrap stage">
     <div class="stage-info">
-      <article class="slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 5: Niloufer Platinum Tea Powder" data-bg="#f8e1d8" data-ink="#eeb4a3" data-name="Niloufer Platinum Tea Powder" data-price="190" data-img="images/hero-platinum.webp?v=2">
+      <article class="slide slide-intro is-active" role="group" aria-roledescription="slide" aria-label="1 of 5: The Master Secret" data-bg="#f6e7d3" data-ink="#ebcfa8">
+        <p class="stage-eyebrow">Niloufer tea powders</p>
+        <h1 class="stage-title">The Master <em>Secret</em></h1>
+        <p class="stage-tag stage-tag-lg">to the Perfect Cup of Tea</p>
+        <div class="stage-buy">
+          <a class="btn btn-dark" href="collection.html#tea-powder">Shop tea powders</a>
+          <a class="btn btn-light" href="product.html">Explore Platinum</a>
+        </div>
+      </article>
+      <article class="slide slide-combo" role="group" aria-roledescription="slide" aria-label="2 of 5: Osmania and Tea Powders Combo" data-bg="#dccbba" data-ink="#dccbba" data-name="Osmania and Tea Powders Combo" data-price="300" data-img="images/hero-combo-osmania-tea.webp">
+        <p class="stage-eyebrow">Combo · Save ₹20</p>
+        <h2 class="stage-title">Osmania &amp; Tea Powders <em>Combo</em></h2>
+        <p class="stage-tag">Platinum, Supreme &amp; Double Delight tea powders (100g each) with Osmania Biscuits (200g)</p>
+        <p class="stage-price">₹300 <s class="stage-was">₹320</s></p>
+        <div class="stage-buy">
+          <button type="button" class="btn btn-dark add-to-cart">Add to cart</button>
+          <a class="btn btn-light" href="product.html">View product</a>
+        </div>
+      </article>
+      <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Niloufer Platinum Tea Powder" data-bg="#f8e1d8" data-ink="#eeb4a3" data-name="Niloufer Platinum Tea Powder" data-price="190" data-img="images/hero-platinum.webp?v=2">
         <p class="stage-eyebrow">Tea powder</p>
-        <h1 class="stage-title">Niloufer <em>Platinum</em> Tea Powder</h1>
+        <h2 class="stage-title">Niloufer <em>Platinum</em> Tea Powder</h2>
         <p class="stage-tag">Goodness of rich taste · 3 reviews</p>
         <p class="stage-price">₹190</p>
         <div class="stage-buy">
@@ -110,7 +131,7 @@
           <a class="btn btn-light" href="product.html">View product</a>
         </div>
       </article>
-      <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5: Niloufer Double Delight Tea Powder" data-bg="#e1eedb" data-ink="#afd1a2" data-name="Niloufer Double Delight Tea Powder" data-price="160" data-img="images/hero-double-delight.webp?v=2">
+      <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Niloufer Double Delight Tea Powder" data-bg="#e1eedb" data-ink="#afd1a2" data-name="Niloufer Double Delight Tea Powder" data-price="160" data-img="images/hero-double-delight.webp?v=2">
         <p class="stage-eyebrow">Tea powder</p>
         <h2 class="stage-title">Niloufer <em>Double Delight</em> Tea Powder</h2>
         <p class="stage-tag">Special blend, strong &amp; tasty · 1 review</p>
@@ -120,17 +141,7 @@
           <a class="btn btn-light" href="product.html">View product</a>
         </div>
       </article>
-      <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Niloufer Supreme Tea Powder" data-bg="#dfe5f3" data-ink="#aebde2" data-name="Niloufer Supreme Tea Powder" data-price="160" data-img="images/hero-supreme.webp?v=2">
-        <p class="stage-eyebrow">Tea powder</p>
-        <h2 class="stage-title">Niloufer <em>Supreme</em> Tea Powder</h2>
-        <p class="stage-tag">Strong taste, rich aroma</p>
-        <p class="stage-price">₹160</p>
-        <div class="stage-buy">
-          <button type="button" class="btn btn-dark add-to-cart">Add to cart</button>
-          <a class="btn btn-light" href="product.html">View product</a>
-        </div>
-      </article>
-      <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Osmania Biscuits Classic" data-bg="#e7e8ed" data-ink="#c3c7d3" data-name="Osmania Biscuits Classic" data-price="60" data-img="images/hero-osmania-biscuits.webp">
+      <article class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Osmania Biscuits Classic" data-bg="#e7e8ed" data-ink="#c3c7d3" data-name="Osmania Biscuits Classic" data-price="60" data-img="images/hero-osmania-biscuits.webp">
         <p class="stage-eyebrow">Biscuits</p>
         <h2 class="stage-title"><em>Osmania</em> Biscuits Classic</h2>
         <p class="stage-tag">7 reviews from our customers</p>
@@ -140,34 +151,24 @@
           <a class="btn btn-light" href="product.html">View product</a>
         </div>
       </article>
-      <article class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Dry Fruit Biscuits" data-bg="#e8e9d6" data-ink="#c7cba1" data-name="Dry Fruit Biscuits" data-price="140" data-img="images/hero-dry-fruit-biscuits.webp">
-        <p class="stage-eyebrow">Biscuits</p>
-        <h2 class="stage-title"><em>Dry Fruit</em> Biscuits</h2>
-        <p class="stage-tag">1 review from our customers</p>
-        <p class="stage-price">₹140</p>
-        <div class="stage-buy">
-          <button type="button" class="btn btn-dark add-to-cart">Add to cart</button>
-          <a class="btn btn-light" href="product.html">View product</a>
-        </div>
-      </article>
     </div>
     <div class="stage-packs">
       <span class="stage-disc" aria-hidden="true"></span>
-      <div class="pack is-active" aria-hidden="true"><img src="images/hero-platinum.webp?v=2" alt="" width="439" height="505"></div>
+      <div class="pack pack-person is-active" aria-hidden="true"><img class="pp-crop" src="images/hero-tea-sip.webp" alt="" width="900" height="962"><img class="pp-wide" src="images/hero-tea-sip-wide.webp" alt="" width="8520" height="1000" loading="lazy"></div>
+      <div class="pack pack-combo" aria-hidden="true"><img src="images/hero-combo-osmania-tea.webp" alt="" width="900" height="900" loading="lazy"></div>
+      <div class="pack" aria-hidden="true"><img src="images/hero-platinum.webp?v=2" alt="" width="439" height="505" loading="lazy"></div>
       <div class="pack" aria-hidden="true"><img src="images/hero-double-delight.webp?v=2" alt="" width="440" height="507" loading="lazy"></div>
-      <div class="pack" aria-hidden="true"><img src="images/hero-supreme.webp?v=2" alt="" width="439" height="498" loading="lazy"></div>
       <div class="pack" aria-hidden="true"><img class="is-wide" src="images/hero-osmania-biscuits.webp" alt="" width="441" height="328" loading="lazy"></div>
-      <div class="pack" aria-hidden="true"><img class="is-wide" src="images/hero-dry-fruit-biscuits.webp" alt="" width="444" height="337" loading="lazy"></div>
     </div>
   </div>
   <div class="wrap stage-bar">
     <p class="stage-count" aria-hidden="true"><b id="stageNow">01</b> / 05</p>
     <div class="hsegs">
-        <button class="hseg is-active" type="button" aria-label="Go to slide 1: Niloufer Platinum Tea Powder" aria-current="true"><i></i></button>
-        <button class="hseg" type="button" aria-label="Go to slide 2: Niloufer Double Delight Tea Powder"><i></i></button>
-        <button class="hseg" type="button" aria-label="Go to slide 3: Niloufer Supreme Tea Powder"><i></i></button>
-        <button class="hseg" type="button" aria-label="Go to slide 4: Osmania Biscuits Classic"><i></i></button>
-        <button class="hseg" type="button" aria-label="Go to slide 5: Dry Fruit Biscuits"><i></i></button>
+        <button class="hseg is-active" type="button" aria-label="Go to slide 1: The Master Secret" aria-current="true"><i></i></button>
+        <button class="hseg" type="button" aria-label="Go to slide 2: Osmania and Tea Powders Combo"><i></i></button>
+        <button class="hseg" type="button" aria-label="Go to slide 3: Niloufer Platinum Tea Powder"><i></i></button>
+        <button class="hseg" type="button" aria-label="Go to slide 4: Niloufer Double Delight Tea Powder"><i></i></button>
+        <button class="hseg" type="button" aria-label="Go to slide 5: Osmania Biscuits Classic"><i></i></button>
     </div>
     <div class="stage-btns">
       <button class="hero-btn stage-arrow" type="button" data-dir="-1" aria-label="Previous product"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -926,6 +927,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/main-store-carousel.js?v=20261211c"></script>
+<script src="js/main-store-carousel.js?v=20261211s"></script>
 </body>
 </html>
