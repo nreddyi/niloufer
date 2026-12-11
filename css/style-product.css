@@ -576,16 +576,16 @@ button { cursor: pointer; }
 .pdp { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 64px); align-items: start; padding-bottom: var(--section); }
 .pg { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; }
 .pg-thumbs { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.pg-thumb { display: block; width: 84px; aspect-ratio: 1; padding: 0; border: 1.5px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; opacity: .7; transition: opacity .15s ease, border-color .15s ease; }
-.pg-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+.pg-thumb { display: block; width: 84px; aspect-ratio: 1; padding: 0; border: 1.5px solid var(--line); border-radius: 8px; overflow: hidden; background: #f6f6f6; opacity: .7; transition: opacity .15s ease, border-color .15s ease; }
+.pg-thumb img { width: 100%; height: 100%; object-fit: contain; }
 .pg-thumb:hover { opacity: 1; }
 .pg-thumb.is-active { opacity: 1; border-color: var(--text); }
-.pg-main { position: relative; aspect-ratio: 1; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; cursor: zoom-in; }
+.pg-main { position: relative; aspect-ratio: 1; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #f6f6f6; cursor: zoom-in; }
 .pg-track { margin: 0; padding: 0; list-style: none; }
 .pg-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; }
 .pg-slide.is-active { opacity: 1; z-index: 1; }
 /* whole product always visible: fit inside the square, never cropped */
-.pg-slide img { width: 100%; height: 100%; object-fit: contain; padding: 4%; transition: transform .3s ease; }
+.pg-slide img { width: 100%; height: 100%; object-fit: contain; padding: 0; transition: transform .3s ease; }
 .pg-main:hover .pg-slide.is-active img { transform: scale(1.6); }
 .pg-arrow { position: absolute; z-index: 2; top: 50%; left: 12px; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; margin-top: -21px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .9); color: var(--text); box-shadow: 0 4px 14px rgba(23, 19, 15, .12); opacity: 0; transition: opacity .2s ease; }
 .pg-next { left: auto; right: 12px; }
