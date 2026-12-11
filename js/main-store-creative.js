@@ -64,6 +64,7 @@
         if (on) {
           hero.style.setProperty('--hero-bg', el.dataset.bg);
           hero.style.setProperty('--hero-ink', el.dataset.ink);
+          hero.classList.toggle('is-intro', el.classList.contains('slide-intro'));
         }
       });
       tabs.forEach(function (el, k) {

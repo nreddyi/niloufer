@@ -637,7 +637,8 @@ button { cursor: pointer; }
 /* slide 2: Osmania & Tea Powders Combo. Studio photo on beige; the slide uses the same
    beige and the photo's edges are feathered so it blends into the slide */
 .pack-combo img { width: auto; height: min(92%, 640px); max-width: 96%; aspect-ratio: 1; object-fit: cover; filter: none;
-  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
 .stage-was { margin-left: 10px; font-size: .5em; font-style: normal; font-family: inherit; color: var(--muted, #7a6f66); text-decoration-thickness: 1px; }
 @media (max-width: 900px) {
   .pack-combo img { height: 100%; max-width: 100%; }
