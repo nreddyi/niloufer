@@ -23,10 +23,17 @@ page.
 | `js/main-collection.js` | Collection page script (filters, sort) |
 | `images/` | Local images |
 
-Five images still load from the live site when they are missing locally
-(`chocolates.jpg`, `platinum-fop.jpg`, `platinum-back.webp`, `platinum-left.webp`,
-`platinum-right.webp`). Each `<img>` carries a `data-remote` fallback, so the
-pages look right either way. [Add final photos for these five]
+## Images and media that still come from the live store
+
+These are not saved locally yet; the pages load them from `cdn.shopify.com`
+(and YouTube), so they only show while that store is online:
+
+- Collection page: about 37 product photos (all products except the ones in `images/`)
+- Product page gallery: `platinum-fop.jpg`, `platinum-left.webp`, `platinum-right.webp`, `platinum-back.webp` (Platinum side and back views)
+- Home page: four reel videos (`cdn.shopify.com/videos/...mp4`) and the YouTube poster and player
+- `chocolates.jpg` (category tile)
+
+[Add originals for these when building in Shopify; upload them to Files or the products themselves]
 
 ## Home page, section by section
 
