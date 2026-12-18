@@ -41,10 +41,8 @@
           <a class="coll-chip{% if link.active %} is-active{% endif %}" href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}><span>{{ link.title }}</span>{% if link.object.products_count != blank %}<b>{{ link.object.products_count }}</b>{% endif %}</a>
         {%- endfor -%}
       {%- else -%}
-        {%- assign fallback = 'tea-powder,chai-biscuit-combos,cookies,gift-hampers,chocolates' | split: ',' -%}
-        {%- for h in fallback -%}
-          {%- assign c = collections[h] -%}
-          {%- if c != blank and c.handle != blank -%}
+        {%- for c in collections limit: 20 -%}
+          {%- if c.handle != 'all' and c.handle != 'frontpage' and c.products_count > 0 -%}
             <a class="coll-chip{% if collection.handle == c.handle %} is-active{% endif %}" href="{{ c.url }}"{% if collection.handle == c.handle %} aria-current="page"{% endif %}><span>{{ c.title }}</span><b>{{ c.products_count }}</b></a>
           {%- endif -%}
         {%- endfor -%}
@@ -77,7 +75,7 @@
     { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": false },
     { "type": "checkbox", "id": "show_sort", "label": "Show sort menu", "default": true },
     { "type": "checkbox", "id": "show_chips", "label": "Show category chips", "default": true },
-    { "type": "link_list", "id": "chips_menu", "label": "Category chips menu", "info": "Create a menu called 'Collection chips' with your collections. If empty, the usual five collections are used." }
+    { "type": "link_list", "id": "chips_menu", "label": "Category chips menu", "info": "Create a menu called 'Collection chips' with your collections. If empty, every collection in the store is shown." }
   ]
 }
 {% endschema %}

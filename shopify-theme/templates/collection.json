@@ -6,7 +6,7 @@
         "products_per_page": 24,
         "show_sort": true,
         "show_chips": true,
-        "chips_menu": "collection-chips"
+        "chips_menu": ""
       }
     }
   },
