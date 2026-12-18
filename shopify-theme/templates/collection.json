@@ -6,7 +6,10 @@
         "products_per_page": 24,
         "show_sort": true,
         "show_chips": true,
-        "chips_menu": ""
+        "chips_menu": "",
+        "show_all_chip": true,
+        "all_label": "All products",
+        "show_counts": true
       }
     }
   },

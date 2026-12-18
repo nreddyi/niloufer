@@ -35,15 +35,25 @@
 
   {%- if section.settings.show_chips -%}
     <div class="coll-chips" role="navigation" aria-label="Filter by category">
-      <a class="coll-chip{% if collection.handle == 'all' %} is-active{% endif %}" href="{{ routes.all_products_collection_url }}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}><span>All products</span><b>{{ collections['all'].products_count }}</b></a>
-      {%- if chips_menu != blank and chips_menu.links.size > 0 -%}
+      {%- if section.settings.show_all_chip -%}
+        <a class="coll-chip{% if collection.handle == 'all' %} is-active{% endif %}" href="{{ routes.all_products_collection_url }}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}><span>{{ section.settings.all_label }}</span><b>{{ collections['all'].products_count }}</b></a>
+      {%- endif -%}
+      {%- if section.blocks.size > 0 -%}
+        {%- comment -%} Tabs chosen by hand in the Customizer, in the order set there {%- endcomment -%}
+        {%- for block in section.blocks -%}
+          {%- assign c = block.settings.collection -%}
+          {%- if c != blank -%}
+            <a class="coll-chip{% if collection.handle == c.handle %} is-active{% endif %}" href="{{ c.url }}"{% if collection.handle == c.handle %} aria-current="page"{% endif %} {{ block.shopify_attributes }}><span>{{ block.settings.label | default: c.title }}</span>{% if section.settings.show_counts %}<b>{{ c.products_count }}</b>{% endif %}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- elsif chips_menu != blank and chips_menu.links.size > 0 -%}
         {%- for link in chips_menu.links -%}
-          <a class="coll-chip{% if link.active %} is-active{% endif %}" href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}><span>{{ link.title }}</span>{% if link.object.products_count != blank %}<b>{{ link.object.products_count }}</b>{% endif %}</a>
+          <a class="coll-chip{% if link.active %} is-active{% endif %}" href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}><span>{{ link.title }}</span>{% if section.settings.show_counts and link.object.products_count != blank %}<b>{{ link.object.products_count }}</b>{% endif %}</a>
         {%- endfor -%}
       {%- else -%}
         {%- for c in collections limit: 20 -%}
           {%- if c.handle != 'all' and c.handle != 'frontpage' and c.products_count > 0 -%}
-            <a class="coll-chip{% if collection.handle == c.handle %} is-active{% endif %}" href="{{ c.url }}"{% if collection.handle == c.handle %} aria-current="page"{% endif %}><span>{{ c.title }}</span><b>{{ c.products_count }}</b></a>
+            <a class="coll-chip{% if collection.handle == c.handle %} is-active{% endif %}" href="{{ c.url }}"{% if collection.handle == c.handle %} aria-current="page"{% endif %}><span>{{ c.title }}</span>{% if section.settings.show_counts %}<b>{{ c.products_count }}</b>{% endif %}</a>
           {%- endif -%}
         {%- endfor -%}
       {%- endif -%}
@@ -74,8 +84,21 @@
     { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
     { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": false },
     { "type": "checkbox", "id": "show_sort", "label": "Show sort menu", "default": true },
-    { "type": "checkbox", "id": "show_chips", "label": "Show category chips", "default": true },
-    { "type": "link_list", "id": "chips_menu", "label": "Category chips menu", "info": "Create a menu called 'Collection chips' with your collections. If empty, every collection in the store is shown." }
+    { "type": "checkbox", "id": "show_chips", "label": "Show category tabs", "default": true },
+    { "type": "checkbox", "id": "show_all_chip", "label": "Show the first 'All products' tab", "default": true },
+    { "type": "text", "id": "all_label", "label": "Name of the first tab", "default": "All products" },
+    { "type": "checkbox", "id": "show_counts", "label": "Show product counts on tabs", "default": true },
+    { "type": "link_list", "id": "chips_menu", "label": "Tabs from a menu (optional)", "info": "Only used when no tabs are added below. If both are empty, every collection in the store is shown." }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Tab name", "info": "Leave empty to use the collection name." },
+        { "type": "collection", "id": "collection", "label": "Collection" }
+      ]
+    }
   ]
 }
 {% endschema %}
