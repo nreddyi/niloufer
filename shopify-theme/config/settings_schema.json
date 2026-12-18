@@ -52,6 +52,7 @@
     "name": "Cart",
     "settings": [
       { "type": "checkbox", "id": "open_cart_drawer", "label": "Open the cart drawer after adding a product", "default": true },
+      { "type": "checkbox", "id": "show_coupon", "label": "Show the coupon code box in the cart and cart drawer", "default": true },
       { "type": "text", "id": "cart_note", "label": "Note under the subtotal", "default": "Shipping is calculated at checkout." }
     ]
   }

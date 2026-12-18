@@ -1,0 +1,11 @@
+{%- comment -%} Coupon code box. Shopify checks the code at checkout; here we keep it and pass it on. {%- endcomment -%}
+{%- unless settings.show_coupon == false -%}
+<div class="coupon" data-coupon>
+  <label class="coupon-label" for="coupon-{{ id | default: 'cart' }}">Coupon code</label>
+  <div class="coupon-row">
+    <input type="text" id="coupon-{{ id | default: 'cart' }}" class="coupon-input" data-coupon-input placeholder="Enter coupon code" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <button type="button" class="btn btn-light coupon-apply" data-coupon-apply>Apply</button>
+  </div>
+  <p class="coupon-status" data-coupon-status role="status" hidden></p>
+</div>
+{%- endunless -%}

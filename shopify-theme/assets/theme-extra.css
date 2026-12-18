@@ -119,3 +119,12 @@ a.page-link:hover { border-color: var(--text); }
 /* newsletter message sits under the field */
 .newsletter-form { flex-wrap: wrap; }
 .newsletter-form .nl-msg { flex-basis: 100%; }
+
+/* Coupon code box */
+.coupon { margin: 0 0 14px; text-align: left; }
+.coupon-label { display: block; margin-bottom: 6px; font-size: .85rem; font-weight: 600; color: var(--text, #17130f); }
+.coupon-row { display: flex; gap: 8px; }
+.coupon-input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border: 1px solid var(--line, #e6e2dc); border-radius: var(--radius, 10px); font: inherit; text-transform: uppercase; background: #fff; }
+.coupon-input[readonly] { background: var(--surface, #f7f6f3); }
+.coupon-apply { height: 44px; flex: none; }
+.coupon-status { margin: 6px 0 0; font-size: .85rem; color: var(--ok, #1f6b3a); }

@@ -30,6 +30,7 @@
           <label class="field"><span>Order note</span><textarea name="note" rows="3">{{ cart.note }}</textarea></label>
         {%- endif -%}
         <div class="cart-page-sum">
+          {% render 'coupon-box', id: 'page' %}
           <p class="cart-page-sub"><span>{{ 'cart.subtotal' | t }}</span><b>{{ cart.total_price | money_without_trailing_zeros }}</b></p>
           <p class="cart-page-note">{{ 'cart.shipping_note' | t }}</p>
           <div class="cart-page-actions">

@@ -36,6 +36,7 @@
         {%- endfor -%}
       </ul>
       <div class="cart-foot" id="cartFoot">
+        {% render 'coupon-box', id: 'drawer' %}
         <p class="cart-total"><span>{{ 'cart.subtotal' | t }}</span><b id="cartTotal">{{ cart.total_price | money_without_trailing_zeros }}</b></p>
         {%- if settings.cart_note != blank -%}<p class="cart-note">{{ settings.cart_note }}</p>{%- endif -%}
         <a class="btn btn-primary btn-block" href="{{ routes.cart_url }}" style="margin-bottom:8px">View cart</a>

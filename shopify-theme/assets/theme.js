@@ -131,6 +131,7 @@
     if (c) { c.textContent = count; c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }
     var t = document.getElementById('cartHeaderTotal');
     if (t && total) t.textContent = total;
+    if (window.nlCouponSync) window.nlCouponSync();
   }
 
   function sectionsParams() { return { sections: 'cart-drawer', sections_url: window.location.pathname }; }
@@ -316,4 +317,52 @@
     }, { passive: true });
   })();
 
+})();
+
+/* Coupon code box: remember the code and send it to checkout */
+(function () {
+  var KEY = 'nl_coupon';
+  function get() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) {} }
+  function sync() {
+    var code = get();
+    document.querySelectorAll('[data-coupon]').forEach(function (box) {
+      var input = box.querySelector('[data-coupon-input]');
+      var status = box.querySelector('[data-coupon-status]');
+      var btn = box.querySelector('[data-coupon-apply]');
+      if (!input || !status) return;
+      if (code) {
+        input.value = code; input.readOnly = true; btn.textContent = 'Remove';
+        status.hidden = false;
+        status.textContent = 'Code ' + code + ' will be applied at checkout.';
+      } else {
+        input.readOnly = false; btn.textContent = 'Apply'; status.hidden = true; status.textContent = '';
+      }
+    });
+  }
+  function apply(box) {
+    var input = box.querySelector('[data-coupon-input]');
+    if (get()) { set(''); input.value = ''; sync(); return; }
+    var v = (input.value || '').replace(/\s+/g, '').toUpperCase();
+    if (!v) { input.focus(); return; }
+    set(v); sync();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-coupon-apply]');
+    if (b) { e.preventDefault(); apply(b.closest('[data-coupon]')); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-coupon-input]')) {
+      e.preventDefault(); apply(e.target.closest('[data-coupon]'));
+    }
+  });
+  /* checkout buttons in the cart page and drawer carry the code with them */
+  document.addEventListener('submit', function (e) {
+    var sub = e.submitter, code = get();
+    if (!code || !sub || sub.name !== 'checkout' || sub.hasAttribute('data-buy-now')) return;
+    e.preventDefault();
+    window.location.href = '/checkout?discount=' + encodeURIComponent(code);
+  }, true);
+  window.nlCouponSync = sync;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
 })();
