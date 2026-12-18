@@ -18,8 +18,10 @@
     function matches(card, f) {
       if (f === 'all') return true;
       var tags = (card.dataset.tags || '').split(' ');
+      var cols = (card.dataset.collections || '').split(' ');
+      if (cols.indexOf(f) > -1) return true;
       /* a product matches when its type equals the filter, or the type / a tag contains it */
-      return card.dataset.type === f || card.dataset.type.indexOf(f) > -1 || tags.indexOf(f) > -1;
+      return card.dataset.type === f || (f && card.dataset.type.indexOf(f) > -1) || tags.indexOf(f) > -1;
     }
 
     function apply() {

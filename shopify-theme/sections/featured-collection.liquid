@@ -1,10 +1,36 @@
 {%- liquid
   assign coll = section.settings.collection
   assign rail_id = 'rail-' | append: section.id
+  assign limit = section.settings.products_to_show
+  assign use_tabs = false
+  if section.settings.show_filters and section.blocks.size > 0
+    assign use_tabs = true
+  endif
+
+  comment
+    Build the list of products to show.
+    - A collection is chosen in "Collection": show its products.
+    - No collection chosen, but tabs have collections: show the products of those collections, each product once.
+    - Nothing chosen: show all products.
+  endcomment
+  assign list_mode = 'collection'
   if coll == blank
     assign coll = collections['all']
+    if use_tabs
+      assign tab_count = 0
+      for block in section.blocks
+        if block.settings.collection != blank
+          assign tab_count = tab_count | plus: 1
+        endif
+      endfor
+      if tab_count > 0
+        assign list_mode = 'tabs'
+      endif
+    endif
   endif
-  assign limit = section.settings.products_to_show
+
+  assign shown_ids = ','
+  assign shown_count = 0
 -%}
 <section class="section{% if section.settings.surface %} section-surface{% endif %}" id="{{ section.settings.anchor | default: section.id }}" data-featured-collection>
   <div class="wrap">
@@ -12,7 +38,7 @@
       <div>
         {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading }}</h2>{%- endif -%}
         {%- if section.settings.show_filters -%}
-          <p class="result-count" data-result-count aria-live="polite">{{ coll.products.size | at_most: limit }} products</p>
+          <p class="result-count" data-result-count aria-live="polite"></p>
         {%- elsif section.settings.subheading != blank -%}
           <p class="result-count">{{ section.settings.subheading }}</p>
         {%- endif -%}
@@ -22,7 +48,7 @@
           <div class="seg" role="group" aria-label="Filter by category">
             <button type="button" class="seg-btn is-active" data-filter="all" aria-pressed="true">{{ section.settings.all_label }}</button>
             {%- for block in section.blocks -%}
-              <button type="button" class="seg-btn" data-filter="{{ block.settings.match | handleize }}" aria-pressed="false" {{ block.shopify_attributes }}>{{ block.settings.label }}</button>
+              <button type="button" class="seg-btn" data-filter="{% if block.settings.collection != blank %}{{ block.settings.collection.handle }}{% else %}{{ block.settings.match | handleize }}{% endif %}" aria-pressed="false" {{ block.shopify_attributes }}>{{ block.settings.label }}</button>
             {%- endfor -%}
           </div>
         {%- endif -%}
@@ -47,11 +73,31 @@
     </div>
 
     <ul class="rail" id="{{ rail_id }}" tabindex="0" aria-label="{{ section.settings.heading | escape }}" data-rail-list>
-      {%- for product in coll.products limit: limit -%}
-        {%- render 'product-card', product: product, show_qty: section.settings.show_qty, order: forloop.index0 -%}
+      {%- if list_mode == 'tabs' -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.collection != blank -%}
+            {%- for product in block.settings.collection.products limit: limit -%}
+              {%- assign key = product.id | append: ',' | prepend: ',' -%}
+              {%- unless shown_ids contains key -%}
+                {%- assign shown_ids = shown_ids | append: product.id | append: ',' -%}
+                {%- assign shown_count = shown_count | plus: 1 -%}
+                {%- capture tab_keys -%}{%- for b in section.blocks -%}{%- if b.settings.collection != blank -%}{%- for pc in product.collections -%}{%- if pc.handle == b.settings.collection.handle -%}{{ pc.handle }} {% endif -%}{%- endfor -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+                {%- render 'product-card', product: product, show_qty: section.settings.show_qty, order: shown_count, tab_keys: tab_keys -%}
+              {%- endunless -%}
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if shown_count == 0 -%}
+          <li class="no-results-note"><p>The collections chosen for the tabs have no products yet.</p></li>
+        {%- endif -%}
       {%- else -%}
-        <li class="no-results-note"><p>No products in this collection yet. Pick a collection in the theme editor.</p></li>
-      {%- endfor -%}
+        {%- for product in coll.products limit: limit -%}
+          {%- capture tab_keys -%}{%- if use_tabs -%}{%- for b in section.blocks -%}{%- if b.settings.collection != blank -%}{%- for pc in product.collections -%}{%- if pc.handle == b.settings.collection.handle -%}{{ pc.handle }} {% endif -%}{%- endfor -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- endcapture -%}
+          {%- render 'product-card', product: product, show_qty: section.settings.show_qty, order: forloop.index0, tab_keys: tab_keys -%}
+        {%- else -%}
+          <li class="no-results-note"><p>No products in this collection yet. Pick a collection in the theme editor.</p></li>
+        {%- endfor -%}
+      {%- endif -%}
     </ul>
     <div class="rail-progress" aria-hidden="true"><span data-progress="{{ rail_id }}"></span></div>
     <p class="no-results" data-no-results hidden>No products match. <button type="button" class="link-btn" data-reset>Show all products</button></p>
@@ -67,7 +113,7 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Shop Niloufer" },
     { "type": "text", "id": "subheading", "label": "Sub-heading", "info": "Shown when filters are off." },
-    { "type": "collection", "id": "collection", "label": "Collection", "info": "Leave empty to show all products." },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "The products to show. Leave empty to show the products of the tab collections (or all products if there are no tabs)." },
     { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 4, "max": 24, "step": 1, "default": 12 },
     { "type": "checkbox", "id": "show_qty", "label": "Show quantity steppers", "default": true },
     { "type": "checkbox", "id": "surface", "label": "Grey background", "default": false },
@@ -83,10 +129,11 @@
   "blocks": [
     {
       "type": "filter",
-      "name": "Filter button",
+      "name": "Tab",
       "settings": [
-        { "type": "text", "id": "label", "label": "Label", "default": "Tea powder" },
-        { "type": "text", "id": "match", "label": "Product type or tag to match", "info": "Products whose type or tag matches this text are shown, for example Tea Powder.", "default": "Tea Powder" }
+        { "type": "text", "id": "label", "label": "Tab name", "default": "Tab" },
+        { "type": "collection", "id": "collection", "label": "Collection for this tab", "info": "Pick the collection this tab shows." },
+        { "type": "text", "id": "match", "label": "Or match a product type or tag", "info": "Only used when no collection is picked above, for example Tea Powder." }
       ]
     }
   ],
@@ -94,9 +141,9 @@
     {
       "name": "Product carousel",
       "blocks": [
-        { "type": "filter", "settings": { "label": "Tea powder", "match": "Tea Powder" } },
-        { "type": "filter", "settings": { "label": "Biscuits", "match": "Cookies" } },
-        { "type": "filter", "settings": { "label": "Combos", "match": "Combo" } }
+        { "type": "filter", "settings": { "label": "Tea powder" } },
+        { "type": "filter", "settings": { "label": "Biscuits" } },
+        { "type": "filter", "settings": { "label": "Combos" } }
       ]
     }
   ]

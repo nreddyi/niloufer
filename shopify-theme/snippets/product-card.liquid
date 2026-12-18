@@ -1,6 +1,6 @@
 {%- comment -%}
   Product card (home carousels, collection grid, related products, search).
-  Params: product (required), show_qty (bool), order (number, for "featured" sort), lazy (bool, default true)
+  Params: product (required), show_qty (bool), order (number, for "featured" sort), lazy (bool, default true), tab_keys (text, optional: space-separated collection handles used by carousel tabs)
 {%- endcomment -%}
 {%- liquid
   assign card = product
@@ -26,6 +26,7 @@
     data-order="{{ order | default: 0 }}"
     data-stock="{% if available %}1{% else %}0{% endif %}"
     data-type="{{ card.type | handleize }}"
+    data-collections="{{ tab_keys }}"
     data-tags="{% for tag in card.tags %}{{ tag | handleize }}{% unless forloop.last %} {% endunless %}{% endfor %}">
   <a class="product-media" href="{{ card.url }}">
     {%- if card.featured_image != blank -%}

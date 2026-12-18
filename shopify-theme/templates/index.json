@@ -137,21 +137,21 @@
           "type": "filter",
           "settings": {
             "label": "Tea powder",
-            "match": "Tea Powder"
+            "collection": "tea-powder"
           }
         },
         "b2": {
           "type": "filter",
           "settings": {
             "label": "Biscuits",
-            "match": "Cookies"
+            "collection": "cookies"
           }
         },
         "b3": {
           "type": "filter",
           "settings": {
             "label": "Combos",
-            "match": "Combo"
+            "collection": "chai-biscuit-combos"
           }
         }
       },
