@@ -81,13 +81,14 @@
 <body class="template-{{ template.name | handle }}">
   <a class="skip-link" href="#main">{{ 'general.skip_to_content' | t }}</a>
 
-  {% sections 'header-group' %}
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
 
   <main id="main" role="main">
     {{ content_for_layout }}
   </main>
 
-  {% sections 'footer-group' %}
+  {% section 'footer' %}
 
   <div class="overlay" id="overlay" hidden></div>
   {% section 'cart-drawer' %}

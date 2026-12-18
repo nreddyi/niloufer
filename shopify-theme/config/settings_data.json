@@ -10,6 +10,87 @@
     "phone": "+91 84668 68670",
     "email": "feedback@cafeniloufer.com",
     "open_cart_drawer": true,
-    "cart_note": "Shipping is calculated at checkout."
+    "cart_note": "Shipping is calculated at checkout.",
+    "sections": {
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "text": "Order online, delivered to your home",
+          "phone": "+91 84668 68670",
+          "help_label": "Help",
+          "help_link": "/pages/contact"
+        }
+      },
+      "header": {
+        "type": "header",
+        "blocks": {
+          "news-1": {
+            "type": "news",
+            "settings": {
+              "text": "Combo offer: Platinum Tea Powder with Osmania & Fruit Biscuits, ₹570",
+              "old_price": "₹630"
+            }
+          },
+          "news-2": {
+            "type": "news",
+            "settings": {
+              "text": "Save ₹60 on the Supreme / Double Delight combo, now ₹520"
+            }
+          },
+          "news-3": {
+            "type": "news",
+            "settings": {
+              "text": "New: Fruit biscuits with a newly improved taste"
+            }
+          },
+          "news-4": {
+            "type": "news",
+            "settings": {
+              "text": "Niloufer Tea Workshop: ₹1,500, sessions at 12 PM"
+            }
+          },
+          "news-5": {
+            "type": "news",
+            "settings": {
+              "text": "Order online, delivered to your home"
+            }
+          },
+          "news-6": {
+            "type": "news",
+            "settings": {
+              "text": "Osmania and Tea Powders Combo, ₹300",
+              "old_price": "₹320"
+            }
+          }
+        },
+        "block_order": [
+          "news-1",
+          "news-2",
+          "news-3",
+          "news-4",
+          "news-5",
+          "news-6"
+        ],
+        "settings": {
+          "menu": "main-menu",
+          "drawer_menu": "company",
+          "drawer_menu_title": "Café Niloufer",
+          "news_label": "Offers & news",
+          "search_placeholder": "Search tea, biscuits, gift boxes"
+        }
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "news_heading": "Get deals from the store",
+          "menu_shop": "footer-shop",
+          "title_shop": "Shop",
+          "menu_company": "company",
+          "title_company": "Company",
+          "menu_service": "footer",
+          "title_service": "Customer service"
+        }
+      }
+    }
   }
 }

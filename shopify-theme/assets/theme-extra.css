@@ -5,9 +5,8 @@
 /* ---------- Shopify section wrappers ---------- */
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .shopify-section { display: block; }
-/* the header lives in a section group, so the wrapper is what sticks */
-.shopify-section-group-header-group { position: relative; z-index: 60; }
-.shopify-section-group-header-group[id$="__header"] { position: sticky; top: 0; z-index: 60; }
+/* the header sits in a Shopify section wrapper, so the wrapper is what sticks */
+#shopify-section-header { position: sticky; top: 0; z-index: 60; }
 .site-header { position: relative; }
 .product-buy form, .buy-form, .slot-buy form, .stage-buy form, .stage-form, .gp-form { display: contents; }
 .gp-form { display: contents; }

@@ -72,7 +72,7 @@ Theme settings (Customize → Theme settings): logo, colours, page width, footer
 
 ```
 layout/        theme.liquid, password.liquid
-sections/      26 sections plus header-group.json and footer-group.json
+sections/      26 sections
 snippets/      product-card, pagination, meta-tags
 templates/     JSON templates, customers/*.liquid, gift_card.liquid
 config/        settings_schema.json, settings_data.json
