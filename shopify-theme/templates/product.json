@@ -31,12 +31,17 @@
             "content": "<p>Order online, delivered to your home. Shipping is calculated at checkout. See our <a href=\"/policies/shipping-policy\">Shipping Policy</a> and <a href=\"/policies/refund-policy\">Refund Policy</a>.</p>",
             "open": false
           }
+        },
+        "offers": {
+          "type": "offers",
+          "settings": {}
         }
       },
       "block_order": [
         "b1",
         "b2",
         "b3",
+        "offers",
         "b4",
         "b5",
         "b6"

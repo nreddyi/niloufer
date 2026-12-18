@@ -712,3 +712,13 @@ button { cursor: pointer; }
   .news-marquee { max-height: 60px; overflow: hidden; transition: max-height .3s ease, opacity .25s ease, border-color .3s ease; }
   .site-header.news-hidden .news-marquee { max-height: 0; opacity: 0; border-top-color: transparent; }
 }
+
+/* Active offers (product page, below the buy buttons) */
+.offers { margin-top: 24px; }
+.offers-title { margin: 0 0 12px; font-size: 1.15rem; font-weight: 700; color: var(--text); text-transform: lowercase; }
+.offers-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.offer-card { display: flex; flex-direction: column; overflow: hidden; background: #fff; border: 1.5px solid var(--offer-border, #bfe3f3); border-radius: 16px; text-align: center; }
+.offer-card p { margin: 0; }
+.offer-title { flex: 1; display: flex; align-items: center; justify-content: center; padding: 18px 14px; font-weight: 600; color: var(--text); text-transform: lowercase; line-height: 1.35; }
+.offer-note { padding: 12px 14px; background: var(--offer-tint, #dcf0fa); font-size: 0.9rem; font-weight: 600; color: var(--body); text-transform: lowercase; }
+@media (max-width: 420px) { .offers-grid { grid-template-columns: 1fr; } }
