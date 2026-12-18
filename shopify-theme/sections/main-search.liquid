@@ -1,0 +1,36 @@
+<nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li><li aria-current="page">{{ 'general.search' | t }}</li></ol></nav>
+<section class="wrap coll">
+  <div class="coll-head">
+    <div>
+      <h1>{% if search.performed and search.terms != blank %}Search results for “{{ search.terms | escape }}”{% else %}{{ 'general.search' | t }}{% endif %}</h1>
+      {%- if search.performed -%}<p class="result-count">{{ search.results_count }} result{% if search.results_count != 1 %}s{% endif %}</p>{%- endif -%}
+    </div>
+  </div>
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search-page-form">
+    <input type="hidden" name="type" value="product,article,page">
+    <label class="visually-hidden" for="search-page-input">{{ 'general.search' | t }}</label>
+    <input id="search-page-input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search for tea, biscuits, gifts" autocomplete="off">
+    <button type="submit" class="btn btn-dark">{{ 'general.search' | t }}</button>
+  </form>
+  {%- if search.performed -%}
+    {%- paginate search.results by section.settings.results_per_page -%}
+      {%- if search.results.size > 0 -%}
+        <ul class="coll-grid">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {%- render 'product-card', product: item, show_qty: false, order: forloop.index0 -%}
+            {%- else -%}
+              <li class="product post-card"><div class="product-info"><p class="product-cat">{{ item.object_type | capitalize }}</p><h3><a href="{{ item.url }}">{{ item.title }}</a></h3><p class="product-meta">{{ item.content | strip_html | truncate: 120 }}</p></div></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        {%- render 'pagination', paginate: paginate -%}
+      {%- else -%}
+        <p class="coll-empty">No results for “{{ search.terms | escape }}”. Try another word, or <a href="{{ routes.all_products_collection_url }}">browse all products</a>.</p>
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Search results", "settings": [ { "type": "range", "id": "results_per_page", "label": "Results per page", "min": 8, "max": 48, "step": 4, "default": 24 } ] }
+{% endschema %}

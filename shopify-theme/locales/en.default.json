@@ -1,0 +1,32 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "added": "added to cart",
+    "search": "Search",
+    "close": "Close",
+    "home": "Home",
+    "menu": "Menu",
+    "cart": "Cart",
+    "account": "Account",
+    "log_in": "Log in",
+    "pagination_previous": "Previous",
+    "pagination_next": "Next",
+    "continue_shopping": "Continue shopping"
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "added": "Added",
+    "sold_out": "Sold out",
+    "in_stock": "In stock",
+    "choose_options": "Choose options",
+    "view_product": "View product"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "subtotal": "Subtotal",
+    "shipping_note": "Shipping is calculated at checkout.",
+    "checkout": "Checkout",
+    "error": "We could not update your cart. Please try again."
+  }
+}

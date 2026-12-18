@@ -1,0 +1,15 @@
+{
+  "current": {
+    "logo_width": 150,
+    "color_header_bg": "#F9B231",
+    "color_accent": "#F9B231",
+    "color_text": "#17130F",
+    "color_dark": "#17130F",
+    "page_width": 1440,
+    "company_name": "ABR Cafe and Bakers Pvt. Ltd.",
+    "phone": "+91 84668 68670",
+    "email": "feedback@cafeniloufer.com",
+    "open_cart_drawer": true,
+    "cart_note": "Shipping is calculated at checkout."
+  }
+}

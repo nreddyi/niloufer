@@ -1,0 +1,233 @@
+{%- comment -%}
+  Home hero slider. Blocks: "Intro slide" (photo + two buttons) and "Product slide" (a product, price and Add to cart).
+{%- endcomment -%}
+{%- liquid
+  assign first_block = section.blocks.first
+  assign intro_wide = nil
+  assign intro_wide_set = false
+  for b in section.blocks
+    if b.type == 'intro' and intro_wide_set == false
+      assign intro_wide_set = true
+      assign intro_wide = b.settings.wide_image
+    endif
+  endfor
+  assign total = section.blocks.size
+-%}
+
+{%- if total > 0 -%}
+<section class="hero{% if first_block.type == 'intro' %} is-intro{% endif %}" id="heroSlider-{{ section.id }}" data-hero-slider
+         data-delay="{{ section.settings.autoplay_seconds | times: 1000 }}"
+         role="region" aria-roledescription="carousel" aria-label="{{ section.settings.aria_label | escape }}">
+
+  {%- if intro_wide_set -%}
+    <div class="intro-art" aria-hidden="true">
+      {%- if intro_wide != blank -%}
+        {{ intro_wide | image_url: width: 8520 | image_tag: alt: '', width: 8520, height: 1000, loading: 'eager' }}
+      {%- else -%}
+        <img src="{{ 'hero-tea-sip-wide.webp' | asset_url }}" alt="" width="8520" height="1000">
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="wrap stage">
+    <div class="stage-info">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign p = block.settings.product
+        -%}
+        {%- if block.type == 'intro' -%}
+          <article class="slide slide-intro{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}
+                   role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ total }}: {{ block.settings.heading | strip_html | escape }}"
+                   data-bg="{{ block.settings.bg | default: '#f6e7d3' }}" data-ink="{{ block.settings.ink | default: '#ebcfa8' }}">
+            {%- if block.settings.eyebrow != blank -%}<p class="stage-eyebrow">{{ block.settings.eyebrow }}</p>{%- endif -%}
+            {%- if forloop.first -%}<h1 class="stage-title">{{ block.settings.heading }}</h1>{%- else -%}<h2 class="stage-title">{{ block.settings.heading }}</h2>{%- endif -%}
+            {%- if block.settings.tagline != blank -%}<p class="stage-tag stage-tag-lg">{{ block.settings.tagline }}</p>{%- endif -%}
+            <div class="stage-buy">
+              {%- if block.settings.button_label != blank -%}<a class="btn btn-dark" href="{{ block.settings.button_link | default: routes.all_products_collection_url }}">{{ block.settings.button_label }}</a>{%- endif -%}
+              {%- if block.settings.button_2_label != blank -%}<a class="btn btn-light" href="{{ block.settings.button_2_link | default: routes.all_products_collection_url }}">{{ block.settings.button_2_label }}</a>{%- endif -%}
+            </div>
+          </article>
+        {%- else -%}
+          <article class="slide{% if block.settings.bundled_image == 'combo' %} slide-combo{% endif %}{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}
+                   role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ total }}: {{ p.title | default: block.settings.heading | strip_html | escape }}"
+                   data-bg="{{ block.settings.bg | default: '#f8e1d8' }}" data-ink="{{ block.settings.ink | default: '#eeb4a3' }}">
+            {%- if block.settings.eyebrow != blank -%}<p class="stage-eyebrow">{{ block.settings.eyebrow }}</p>
+            {%- elsif p != blank and p.type != blank -%}<p class="stage-eyebrow">{{ p.type }}</p>{%- endif -%}
+            <h2 class="stage-title">{% if block.settings.heading != blank %}{{ block.settings.heading }}{% else %}{{ p.title }}{% endif %}</h2>
+            {%- if block.settings.tagline != blank -%}<p class="stage-tag">{{ block.settings.tagline }}</p>{%- endif -%}
+            {%- if p != blank -%}
+              <p class="stage-price">{{ p.price | money_without_trailing_zeros }}
+                {%- if p.compare_at_price > p.price %} <s class="stage-was">{{ p.compare_at_price | money_without_trailing_zeros }}</s>{% endif -%}
+              </p>
+            {%- endif -%}
+            <div class="stage-buy">
+              {%- if p != blank and p.available and p.has_only_default_variant -%}
+                {%- form 'product', p, class: 'stage-form', data-card-form: '' -%}
+                  <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
+                  <input type="hidden" name="quantity" value="1">
+                  <button type="submit" class="btn btn-dark add-to-cart" data-add-to-cart data-product-title="{{ p.title | escape }}">{{ 'products.add_to_cart' | t }}</button>
+                {%- endform -%}
+                <a class="btn btn-light" href="{{ p.url }}">{{ 'products.view_product' | t }}</a>
+              {%- elsif p != blank -%}
+                <a class="btn btn-dark" href="{{ p.url }}">{% if p.available %}{{ 'products.choose_options' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}</a>
+              {%- else -%}
+                <a class="btn btn-dark" href="{{ block.settings.link | default: routes.all_products_collection_url }}">Shop now</a>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="stage-packs">
+      <span class="stage-disc" aria-hidden="true"></span>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign p = block.settings.product
+          assign pic = block.settings.image
+          assign bundled = block.settings.bundled_image
+          assign wide = false
+          assign feather = block.settings.soft_edges
+          assign bundled_file = nil
+          case bundled
+            when 'combo'
+              assign bundled_file = 'hero-combo-osmania-tea.webp'
+              assign feather = true
+            when 'platinum'
+              assign bundled_file = 'hero-platinum-cup.webp'
+              assign wide = true
+            when 'double_delight'
+              assign bundled_file = 'hero-double-delight-box.webp'
+            when 'osmania'
+              assign bundled_file = 'hero-osmania-biscuits.webp'
+              assign wide = true
+          endcase
+          if pic != blank and pic.aspect_ratio > 1.2
+            assign wide = true
+          endif
+        -%}
+        {%- if block.type == 'intro' -%}
+          <div class="pack pack-person{% if forloop.first %} is-active{% endif %}" aria-hidden="true" {{ block.shopify_attributes }}>
+            {%- if block.settings.photo != blank -%}
+              {{ block.settings.photo | image_url: width: 900 | image_tag: class: 'pp-crop', alt: '', width: 900, height: 962, loading: 'eager' }}
+            {%- else -%}
+              <img class="pp-crop" src="{{ 'hero-tea-sip.webp' | asset_url }}" alt="" width="900" height="962">
+            {%- endif -%}
+            {%- if block.settings.wide_image != blank -%}
+              {{ block.settings.wide_image | image_url: width: 8520 | image_tag: class: 'pp-wide', alt: '', width: 8520, height: 1000, loading: 'lazy' }}
+            {%- else -%}
+              <img class="pp-wide" src="{{ 'hero-tea-sip-wide.webp' | asset_url }}" alt="" width="8520" height="1000" loading="lazy">
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          <div class="pack{% if feather %} pack-combo{% endif %}{% if forloop.first %} is-active{% endif %}" aria-hidden="true">
+            {%- if pic != blank -%}
+              {%- if wide -%}
+                {{ pic | image_url: width: 1000 | image_tag: class: 'is-wide', alt: '', width: 1000, loading: 'lazy' }}
+              {%- else -%}
+                {{ pic | image_url: width: 1000 | image_tag: alt: '', width: 1000, loading: 'lazy' }}
+              {%- endif -%}
+            {%- elsif bundled_file != blank -%}
+              <img{% if wide %} class="is-wide"{% endif %} src="{{ bundled_file | asset_url }}" alt="" width="1000" height="{% if wide %}629{% else %}980{% endif %}" loading="lazy">
+            {%- elsif p != blank and p.featured_image != blank -%}
+              {{ p.featured_image | image_url: width: 1000 | image_tag: alt: '', width: 1000, loading: 'lazy' }}
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="wrap stage-bar">
+    <p class="stage-count" aria-hidden="true"><b data-stage-now>01</b> / {% if total < 10 %}0{% endif %}{{ total }}</p>
+    <div class="hsegs">
+      {%- for block in section.blocks -%}
+        <button class="hseg{% if forloop.first %} is-active{% endif %}" type="button" aria-label="Go to slide {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}><i></i></button>
+      {%- endfor -%}
+    </div>
+    <div class="stage-btns">
+      <button class="hero-btn stage-arrow" type="button" data-dir="-1" aria-label="Previous product"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="hero-btn" type="button" data-slider-pause aria-pressed="false" aria-label="Pause slideshow">
+        <svg class="ico-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+        <svg class="ico-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+      </button>
+      <button class="hero-btn stage-arrow" type="button" data-dir="1" aria-label="Next product"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+</section>
+<script src="{{ 'hero-slider.js' | asset_url }}" defer></script>
+{%- else -%}
+  <section class="section"><div class="wrap"><p>Add slides to this section in the theme editor.</p></div></section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Hero slider",
+  "tag": "div",
+  "class": "section-hero",
+  "enabled_on": { "templates": ["index"] },
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "aria_label", "label": "Accessible name", "default": "Our products" },
+    { "type": "range", "id": "autoplay_seconds", "label": "Seconds per slide", "min": 3, "max": 12, "step": 1, "default": 6 }
+  ],
+  "blocks": [
+    {
+      "type": "intro",
+      "name": "Intro slide",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Niloufer tea powders" },
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Wrap a word in <em>…</em> to make it italic with the saffron underline.", "default": "The Master <em>Secret</em>" },
+        { "type": "text", "id": "tagline", "label": "Tagline", "default": "to the Perfect Cup of Tea" },
+        { "type": "text", "id": "button_label", "label": "Button 1 label", "default": "Shop tea powders" },
+        { "type": "url", "id": "button_link", "label": "Button 1 link" },
+        { "type": "text", "id": "button_2_label", "label": "Button 2 label", "default": "Explore Platinum" },
+        { "type": "url", "id": "button_2_link", "label": "Button 2 link" },
+        { "type": "header", "content": "Artwork" },
+        { "type": "image_picker", "id": "photo", "label": "Photo (phones and tablets)", "info": "Leave empty to use the built-in tea-sip photo." },
+        { "type": "image_picker", "id": "wide_image", "label": "Wide photo with extended table (desktop)", "info": "Leave empty to use the built-in artwork. It is a very wide image: the photo with its table continued to both sides." },
+        { "type": "header", "content": "Colours" },
+        { "type": "color", "id": "bg", "label": "Background", "default": "#f6e7d3" },
+        { "type": "color", "id": "ink", "label": "Shadow disc", "default": "#ebcfa8" }
+      ]
+    },
+    {
+      "type": "product",
+      "name": "Product slide",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "eyebrow", "label": "Small heading", "info": "Leave empty to use the product type." },
+        { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Leave empty to use the product title. Wrap a word in <em>…</em> to highlight it." },
+        { "type": "text", "id": "tagline", "label": "Tagline" },
+        { "type": "url", "id": "link", "label": "Link when no product is chosen" },
+        { "type": "header", "content": "Artwork" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "A transparent PNG works best. Leave empty to use the built-in artwork below or the product image." },
+        {
+          "type": "select", "id": "bundled_image", "label": "Built-in artwork", "default": "none",
+          "options": [
+            { "value": "none", "label": "None (use product image)" },
+            { "value": "combo", "label": "Osmania and tea powders combo" },
+            { "value": "platinum", "label": "Platinum box and cup" },
+            { "value": "double_delight", "label": "Double Delight box" },
+            { "value": "osmania", "label": "Osmania biscuits" }
+          ]
+        },
+        { "type": "checkbox", "id": "soft_edges", "label": "Soft edges", "info": "Fades the edges of a square photo that has a background.", "default": false },
+        { "type": "header", "content": "Colours" },
+        { "type": "color", "id": "bg", "label": "Background", "default": "#f8e1d8" },
+        { "type": "color", "id": "ink", "label": "Shadow disc", "default": "#eeb4a3" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero slider",
+      "blocks": [
+        { "type": "intro" },
+        { "type": "product", "settings": { "bundled_image": "platinum" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

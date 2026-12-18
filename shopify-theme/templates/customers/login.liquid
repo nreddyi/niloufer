@@ -1,0 +1,34 @@
+<nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li><li aria-current="page">Log in</li></ol></nav>
+<section class="wrap page-narrow auth">
+  <h1 class="page-title">Log in</h1>
+  <div id="login">
+    {%- form 'customer_login', class: 'form-stack' -%}
+      {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <label class="field"><span>Email</span><input type="email" name="customer[email]" autocomplete="email" required></label>
+      {%- if form.password_needed -%}
+        <label class="field"><span>Password</span><input type="password" name="customer[password]" autocomplete="current-password" required></label>
+        <p><a class="text-link" href="#recover" data-toggle-recover>Forgot your password?</a></p>
+      {%- endif -%}
+      <button type="submit" class="btn btn-dark">Log in</button>
+      <p>New here? <a class="text-link" href="{{ routes.account_register_url }}">Create an account</a></p>
+    {%- endform -%}
+  </div>
+  <div id="recover" hidden>
+    <h2>Reset your password</h2>
+    {%- form 'recover_customer_password', class: 'form-stack' -%}
+      {%- if form.posted_successfully? -%}<p class="form-ok" role="status">We have sent you an email with a link to reset your password.</p>{%- endif -%}
+      {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" required></label>
+      <button type="submit" class="btn btn-dark">Send reset email</button>
+      <p><a class="text-link" href="#login" data-toggle-recover>Back to log in</a></p>
+    {%- endform -%}
+  </div>
+</section>
+<script>
+  (function () {
+    var l = document.getElementById('login'), r = document.getElementById('recover');
+    function show(recover) { l.hidden = recover; r.hidden = !recover; }
+    document.querySelectorAll('[data-toggle-recover]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); show(a.getAttribute('href') === '#recover'); }); });
+    if (location.hash === '#recover' || r.querySelector('.form-ok')) show(true);
+  })();
+</script>

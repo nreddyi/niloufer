@@ -1,0 +1,65 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_buy_now": true
+      },
+      "blocks": {
+        "b1": {
+          "type": "title"
+        },
+        "b2": {
+          "type": "price"
+        },
+        "b3": {
+          "type": "buy_buttons"
+        },
+        "b4": {
+          "type": "meta",
+          "settings": {
+            "show_sku": true
+          }
+        },
+        "b5": {
+          "type": "description"
+        },
+        "b6": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping & returns",
+            "content": "<p>Order online, delivered to your home. Shipping is calculated at checkout. See our <a href=\"/policies/shipping-policy\">Shipping Policy</a> and <a href=\"/policies/refund-policy\">Refund Policy</a>.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ]
+    },
+    "reviews": {
+      "type": "product-reviews",
+      "settings": {
+        "heading": "Customer reviews"
+      }
+    },
+    "related": {
+      "type": "product-recommendations",
+      "settings": {
+        "heading": "You may also like",
+        "subheading": "More tea powders and combos",
+        "products_to_show": 6
+      }
+    }
+  },
+  "order": [
+    "main",
+    "reviews",
+    "related"
+  ]
+}

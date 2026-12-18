@@ -1,0 +1,83 @@
+{%- liquid
+  assign chips_menu = linklists[section.settings.chips_menu]
+  assign sort_by_now = collection.sort_by | default: collection.default_sort_by
+-%}
+<nav class="wrap crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li>
+    <li aria-current="page">{{ collection.title }}</li>
+  </ol>
+</nav>
+
+<section class="wrap coll" id="collection" data-collection-section>
+  <div class="coll-head">
+    <div>
+      <h1>{{ collection.title }}</h1>
+      <p class="result-count" aria-live="polite"><span data-coll-count>{{ collection.products_count }} product{% if collection.products_count != 1 %}s{% endif %}</span></p>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="rte coll-desc">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+    <div class="coll-tools">
+      <label class="coll-stock"><input type="checkbox" data-coll-stock><span class="switch" aria-hidden="true"></span><span>In stock only</span></label>
+      {%- if section.settings.show_sort -%}
+        <label class="coll-sort"><span>Sort by</span>
+          <select data-coll-sort aria-label="Sort by">
+            {%- assign sort_options = collection.sort_options -%}
+            {%- for option in sort_options -%}
+              <option value="{{ option.value }}"{% if option.value == sort_by_now %} selected{% endif %}>{{ option.name }}</option>
+            {%- endfor -%}
+          </select>
+        </label>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.show_chips -%}
+    <div class="coll-chips" role="navigation" aria-label="Filter by category">
+      <a class="coll-chip{% if collection.handle == 'all' %} is-active{% endif %}" href="{{ routes.all_products_collection_url }}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}><span>All products</span><b>{{ collections['all'].products_count }}</b></a>
+      {%- if chips_menu != blank and chips_menu.links.size > 0 -%}
+        {%- for link in chips_menu.links -%}
+          <a class="coll-chip{% if link.active %} is-active{% endif %}" href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}><span>{{ link.title }}</span>{% if link.object.products_count != blank %}<b>{{ link.object.products_count }}</b>{% endif %}</a>
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign fallback = 'tea-powder,chai-biscuit-combos,cookies,gift-hampers,chocolates' | split: ',' -%}
+        {%- for h in fallback -%}
+          {%- assign c = collections[h] -%}
+          {%- if c != blank and c.handle != blank -%}
+            <a class="coll-chip{% if collection.handle == c.handle %} is-active{% endif %}" href="{{ c.url }}"{% if collection.handle == c.handle %} aria-current="page"{% endif %}><span>{{ c.title }}</span><b>{{ c.products_count }}</b></a>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- paginate collection.products by section.settings.products_per_page -%}
+    {%- if collection.products.size > 0 -%}
+      <ul class="coll-grid" data-coll-grid>
+        {%- for product in collection.products -%}
+          {%- render 'product-card', product: product, show_qty: false, order: forloop.index0 -%}
+        {%- endfor -%}
+      </ul>
+      <p class="coll-empty" data-coll-empty hidden>No products in stock on this page. <button type="button" class="link-btn" data-coll-reset>Show all products</button></p>
+      {%- render 'pagination', paginate: paginate -%}
+    {%- else -%}
+      <p class="coll-empty">No products found in this collection.</p>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+<script src="{{ 'collection-page.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Collection page",
+  "tag": "div",
+  "settings": [
+    { "type": "range", "id": "products_per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": false },
+    { "type": "checkbox", "id": "show_sort", "label": "Show sort menu", "default": true },
+    { "type": "checkbox", "id": "show_chips", "label": "Show category chips", "default": true },
+    { "type": "link_list", "id": "chips_menu", "label": "Category chips menu", "info": "Create a menu called 'Collection chips' with your collections. If empty, the usual five collections are used.", "default": "collection-chips" }
+  ]
+}
+{% endschema %}

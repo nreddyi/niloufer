@@ -1,0 +1,18 @@
+<nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li><li aria-current="page">Collections</li></ol></nav>
+<section class="wrap coll">
+  <div class="coll-head"><div><h1>Collections</h1></div></div>
+  <ul class="coll-grid">
+    {%- for c in collections -%}
+      <li class="product">
+        <a class="product-media" href="{{ c.url }}">
+          {%- assign img = c.featured_image | default: c.products.first.featured_image -%}
+          {%- if img != blank -%}{{ img | image_url: width: 600 | image_tag: alt: c.title, loading: 'lazy', width: 600, height: 600 }}{%- else -%}<img src="{{ 'logo.png' | asset_url }}" alt="" width="600" height="600" loading="lazy">{%- endif -%}
+        </a>
+        <div class="product-info"><h3><a href="{{ c.url }}">{{ c.title }}</a></h3><p class="product-meta">{{ c.products_count }} product{% if c.products_count != 1 %}s{% endif %}</p></div>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+{% schema %}
+{ "name": "Collection list", "settings": [] }
+{% endschema %}

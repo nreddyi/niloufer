@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-contact",
+      "settings": {
+        "button_label": "Send message",
+        "success_text": "Thanks for getting in touch. We will reply soon."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

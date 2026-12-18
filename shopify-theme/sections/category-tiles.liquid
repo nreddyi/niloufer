@@ -1,0 +1,63 @@
+<section class="section section-tight">
+  <div class="wrap">
+    <ul class="cat-tiles">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <a class="cat-tile" href="{{ block.settings.link | default: routes.all_products_collection_url }}">
+            {%- if block.settings.image != blank -%}
+              <span class="cat-img">{{ block.settings.image | image_url: width: 400 | image_tag: alt: '', loading: 'lazy', width: 200, height: 200 }}</span>
+            {%- elsif block.settings.bundled != 'none' and block.settings.bundled != blank -%}
+              {%- assign file = block.settings.bundled | append: '.webp' -%}
+              {%- if block.settings.bundled == 'combo-osmania-tea' %}{% assign file = 'combo-osmania-tea.png' %}{% endif -%}
+              <span class="cat-img"><img src="{{ file | asset_url }}" alt="" loading="lazy" width="200" height="200"></span>
+            {%- else -%}
+              <span class="cat-img cat-img-empty" aria-hidden="true"></span>
+            {%- endif -%}
+            <span>{{ block.settings.title }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Category shortcuts",
+  "tag": "div",
+  "enabled_on": { "templates": ["index"] },
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Category",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Tea Powder" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Square, 400 x 400 px." },
+        {
+          "type": "select", "id": "bundled", "label": "Built-in image (if no image is picked)", "default": "none",
+          "options": [
+            { "value": "none", "label": "None (dashed placeholder)" },
+            { "value": "tea-platinum", "label": "Tea powder" },
+            { "value": "osmania-biscuits", "label": "Biscuits" },
+            { "value": "combo-osmania-tea", "label": "Combo" },
+            { "value": "gift-delights", "label": "Gift box" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category shortcuts",
+      "blocks": [
+        { "type": "tile", "settings": { "title": "Tea Powder", "bundled": "tea-platinum" } },
+        { "type": "tile", "settings": { "title": "Cookies", "bundled": "osmania-biscuits" } },
+        { "type": "tile", "settings": { "title": "Chai Biscuit Combos", "bundled": "combo-osmania-tea" } },
+        { "type": "tile", "settings": { "title": "Gift Hampers", "bundled": "gift-delights" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

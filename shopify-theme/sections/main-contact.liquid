@@ -1,0 +1,29 @@
+<nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li><li aria-current="page">{{ page.title }}</li></ol></nav>
+<article class="wrap page-narrow">
+  <h1 class="page-title">{{ page.title }}</h1>
+  {%- if page.content != blank -%}<div class="rte">{{ page.content }}</div>{%- endif -%}
+  {%- form 'contact', class: 'form-stack' -%}
+    {%- if form.posted_successfully? -%}
+      <p class="form-ok" role="status">{{ section.settings.success_text }}</p>
+    {%- endif -%}
+    {%- if form.errors -%}
+      <div class="form-error" role="alert"><ul>{% for field in form.errors %}<li>{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</li>{% endfor %}</ul></div>
+    {%- endif -%}
+    <div class="field-row">
+      <label class="field"><span>Name</span><input type="text" name="contact[name]" autocomplete="name" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"></label>
+      <label class="field"><span>Email <i>*</i></span><input type="email" name="contact[email]" autocomplete="email" required value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"></label>
+    </div>
+    <label class="field"><span>Phone</span><input type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}"></label>
+    <label class="field"><span>Message <i>*</i></span><textarea name="contact[body]" rows="6" required>{{ form.body }}</textarea></label>
+    <button type="submit" class="btn btn-dark">{{ section.settings.button_label }}</button>
+  {%- endform -%}
+</article>
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Send message" },
+    { "type": "text", "id": "success_text", "label": "Thank-you text", "default": "Thanks for getting in touch. We will reply soon." }
+  ]
+}
+{% endschema %}

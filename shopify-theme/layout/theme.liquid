@@ -1,0 +1,98 @@
+<!doctype html>
+<html class="no-js home-carousel-2" lang="{{ request.locale.iso_code }}" data-open-cart="{{ settings.open_cart_drawer }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_header_bg }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  {%- endif -%}
+
+  <title>
+    {{ page_title }}
+    {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+    {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+
+  {%- if page_description %}
+    <meta name="description" content="{{ page_description | escape }}">
+  {%- endif -%}
+
+  {% render 'meta-tags' %}
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  {%- comment -%} One stylesheet per template: home and product pages have their own; everything else shares the base. {%- endcomment -%}
+  {%- case template.name -%}
+    {%- when 'index' -%}
+      {{ 'theme-home.css' | asset_url | stylesheet_tag }}
+    {%- when 'product' -%}
+      {{ 'theme-product.css' | asset_url | stylesheet_tag }}
+    {%- else -%}
+      {{ 'theme-base.css' | asset_url | stylesheet_tag }}
+  {%- endcase -%}
+  {{ 'theme-extra.css' | asset_url | stylesheet_tag }}
+
+  <style>
+    :root {
+      --accent: {{ settings.color_accent }};
+      --accent-hover: {{ settings.color_accent | color_darken: 6 }};
+      --text: {{ settings.color_text }};
+      --dark: {{ settings.color_dark }};
+      --container: {{ settings.page_width }}px;
+    }
+    .site-header, .home-carousel-2 .site-header { background: {{ settings.color_header_bg }}; }
+  </style>
+
+  <script>
+    document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+    window.theme = {
+      moneyFormat: {{ shop.money_format | json }},
+      currency: {{ cart.currency.iso_code | json }},
+      routes: {
+        cart: {{ routes.cart_url | json }},
+        cartAdd: {{ routes.cart_add_url | json }},
+        cartChange: {{ routes.cart_change_url | json }},
+        cartUrl: {{ routes.cart_url | json }},
+        search: {{ routes.search_url | json }},
+        recommendations: {{ routes.product_recommendations_url | json }}
+      },
+      strings: {
+        added: {{ 'general.added' | t | json }},
+        addToCart: {{ 'products.add_to_cart' | t | json }},
+        added_label: {{ 'products.added' | t | json }},
+        soldOut: {{ 'products.sold_out' | t | json }},
+        error: {{ 'cart.error' | t | json }},
+        inStock: {{ 'products.in_stock' | t | json }},
+        chooseOptions: {{ 'products.choose_options' | t | json }}
+      }
+    };
+  </script>
+
+  {{ content_for_header }}
+</head>
+
+<body class="template-{{ template.name | handle }}">
+  <a class="skip-link" href="#main">{{ 'general.skip_to_content' | t }}</a>
+
+  {% sections 'header-group' %}
+
+  <main id="main" role="main">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  <div class="overlay" id="overlay" hidden></div>
+  {% section 'cart-drawer' %}
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+</body>
+</html>

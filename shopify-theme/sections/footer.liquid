@@ -1,0 +1,117 @@
+{%- liquid
+  assign menu_shop = linklists[section.settings.menu_shop]
+  assign menu_company = linklists[section.settings.menu_company]
+  assign menu_service = linklists[section.settings.menu_service]
+-%}
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-news">
+        {%- if section.settings.news_heading != blank -%}<h2>{{ section.settings.news_heading }}</h2>{%- endif -%}
+        {%- form 'customer', class: 'newsletter-form', id: 'footerNewsletter' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label class="sr-only" for="nlEmail">Email address</label>
+          <input id="nlEmail" type="email" name="contact[email]" value="{{ form.email }}" placeholder="Your email address" autocomplete="email" required>
+          <button class="btn btn-dark" type="submit">Subscribe</button>
+          {%- if form.posted_successfully? -%}
+            <p class="form-ok nl-msg" role="status">Thanks for subscribing.</p>
+          {%- elsif form.errors -%}
+            <p class="form-error nl-msg" role="alert">{{ form.errors | default_errors }}</p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+
+      <nav aria-label="{{ section.settings.title_shop | escape }}">
+        <h3>{{ section.settings.title_shop }}</h3>
+        <ul>
+          {%- if menu_shop != blank and menu_shop.links.size > 0 -%}
+            {%- for link in menu_shop.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+          {%- else -%}
+            <li><a href="/collections/tea-powder">Tea Powder</a></li>
+            <li><a href="/collections/cookies">Cookies</a></li>
+            <li><a href="/collections/chai-biscuit-combos">Chai Biscuit Combos</a></li>
+            <li><a href="/collections/gift-hampers">Gift Hampers</a></li>
+            <li><a href="/collections/chocolates">Chocolates</a></li>
+          {%- endif -%}
+        </ul>
+      </nav>
+
+      <nav aria-label="{{ section.settings.title_company | escape }}">
+        <h3>{{ section.settings.title_company }}</h3>
+        <ul>
+          {%- if menu_company != blank and menu_company.links.size > 0 -%}
+            {%- for link in menu_company.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+          {%- else -%}
+            <li><a href="/pages/about-us">About Us</a></li>
+            <li><a href="/pages/niloufer-tea">Niloufer Tea</a></li>
+            <li><a href="/pages/outlets">Outlets</a></li>
+            <li><a href="/pages/careers">Careers</a></li>
+            <li><a href="{{ routes.root_url }}blogs/news">Blogs</a></li>
+          {%- endif -%}
+        </ul>
+      </nav>
+
+      <nav aria-label="{{ section.settings.title_service | escape }}">
+        <h3>{{ section.settings.title_service }}</h3>
+        <ul>
+          {%- if menu_service != blank and menu_service.links.size > 0 -%}
+            {%- for link in menu_service.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+          {%- else -%}
+            <li><a href="/pages/contact">Contact Us</a></li>
+            <li><a href="{{ shop.shipping_policy.url }}">Shipping Policy</a></li>
+            <li><a href="{{ shop.refund_policy.url }}">Refund Policy</a></li>
+            <li><a href="{{ shop.terms_of_service.url }}">Terms of Service</a></li>
+            <li><a href="{{ shop.privacy_policy.url }}">Privacy Policy</a></li>
+          {%- endif -%}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {{ 'now' | date: '%Y' }} {{ settings.company_name }}
+        {%- if settings.phone != blank %} · <a href="tel:{{ settings.phone | replace: ' ', '' }}">{{ settings.phone }}</a>{% endif -%}
+        {%- if settings.email != blank %} · <a href="mailto:{{ settings.email }}">{{ settings.email }}</a>{% endif -%}
+      </p>
+
+      <ul class="social">
+        {%- if settings.social_facebook != blank -%}
+          <li><a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2V2.2L14.3 2C11.4 2 10.7 4.2 10.7 5.6v2.9H8.5V12h2.2v10H14V12h2.8l.4-3.5H14Z" fill="currentColor"/></svg></a></li>
+        {%- endif -%}
+        {%- if settings.social_instagram != blank -%}
+          <li><a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a></li>
+        {%- endif -%}
+        {%- if settings.social_x != blank -%}
+          <li><a href="{{ settings.social_x }}" target="_blank" rel="noopener" aria-label="X"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z" fill="currentColor"/></svg></a></li>
+        {%- endif -%}
+        {%- if settings.social_linkedin != blank -%}
+          <li><a href="{{ settings.social_linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.69V21h-4V9.75Z" fill="currentColor"/></svg></a></li>
+        {%- endif -%}
+      </ul>
+
+      {%- if settings.payment_image != blank -%}
+        {{ settings.payment_image | image_url: width: 462 | image_tag: class: 'payments', width: 231, alt: 'Accepted payment methods', loading: 'lazy' }}
+      {%- else -%}
+        <img class="payments" src="{{ 'payment.jpg' | asset_url }}" alt="Accepted payment methods" loading="lazy" width="231" height="38">
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "settings": [
+    { "type": "header", "content": "Newsletter" },
+    { "type": "text", "id": "news_heading", "label": "Heading", "default": "Get deals from the store" },
+    { "type": "header", "content": "Link columns" },
+    { "type": "text", "id": "title_shop", "label": "Column 1 title", "default": "Shop" },
+    { "type": "link_list", "id": "menu_shop", "label": "Column 1 menu", "default": "footer-shop" },
+    { "type": "text", "id": "title_company", "label": "Column 2 title", "default": "Company" },
+    { "type": "link_list", "id": "menu_company", "label": "Column 2 menu", "default": "company" },
+    { "type": "text", "id": "title_service", "label": "Column 3 title", "default": "Customer service" },
+    { "type": "link_list", "id": "menu_service", "label": "Column 3 menu", "default": "footer" },
+    { "type": "paragraph", "content": "Phone, email, social links and payment image are in Theme settings → Footer details and Social media." }
+  ]
+}
+{% endschema %}

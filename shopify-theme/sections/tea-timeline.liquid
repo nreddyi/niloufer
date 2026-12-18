@@ -1,0 +1,89 @@
+<section class="section section-surface" id="timeline-{{ section.id }}" data-tea-timeline>
+  <div class="wrap">
+    <div class="shop-head">
+      <div>
+        <h2>{{ section.settings.heading }}</h2>
+        {%- if section.settings.subheading != blank -%}<p class="result-count">{{ section.settings.subheading }}</p>{%- endif -%}
+      </div>
+      <p class="clock" aria-live="polite"><span class="clock-dot" aria-hidden="true"></span>It's <b data-clock-now>—</b> in {{ section.settings.city }}</p>
+    </div>
+
+    <ol class="timeline" data-timeline>
+      {%- for block in section.blocks -%}
+        {%- assign p = block.settings.product -%}
+        <li class="slot product" data-start="{{ block.settings.start_hour }}" {{ block.shopify_attributes }}
+            data-name="{{ p.title | escape }}" data-price="{{ p.price }}">
+          <p class="slot-time"><time>{{ block.settings.time_label }}</time><span class="slot-flag" hidden></span></p>
+          <h3 class="slot-title">{{ block.settings.title }}</h3>
+          <p class="slot-text">{{ block.settings.text }}</p>
+          {%- if p != blank -%}
+            <div class="slot-buy">
+              <a class="product-media slot-thumb" href="{{ p.url }}">
+                {%- if p.featured_image != blank -%}
+                  {{ p.featured_image | image_url: width: 240 | image_tag: alt: '', loading: 'lazy', width: 120, height: 120 }}
+                {%- else -%}
+                  <img src="{{ 'logo.png' | asset_url }}" alt="" width="120" height="120">
+                {%- endif -%}
+              </a>
+              <div class="slot-item">
+                <a class="slot-name" href="{{ p.url }}">{{ p.title }}</a>
+                <b class="slot-price">{{ p.price | money_without_trailing_zeros }}</b>
+              </div>
+              {%- if p.available and p.has_only_default_variant -%}
+                {%- form 'product', p, class: 'slot-form' -%}
+                  <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
+                  <input type="hidden" name="quantity" value="1">
+                  <button type="submit" class="slot-add add-to-cart" data-add-to-cart data-product-title="{{ p.title | escape }}" aria-label="Add {{ p.title | escape }} to cart">Add</button>
+                {%- endform -%}
+              {%- elsif p.available -%}
+                <a class="slot-add" href="{{ p.url }}">Choose</a>
+              {%- else -%}
+                <span class="slot-add" aria-disabled="true">Sold out</span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+<script src="{{ 'tea-timeline.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Chai through the day",
+  "tag": "div",
+  "enabled_on": { "templates": ["index"] },
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Chai through the day" },
+    { "type": "text", "id": "subheading", "label": "Sub-heading", "default": "Pick your moment. Each one comes with something from the shop." },
+    { "type": "text", "id": "city", "label": "City shown next to the clock", "default": "Hyderabad" }
+  ],
+  "blocks": [
+    {
+      "type": "moment", "name": "Moment",
+      "settings": [
+        { "type": "range", "id": "start_hour", "label": "Starts at (hour, 24h, Hyderabad time)", "min": 0, "max": 23, "step": 1, "default": 6 },
+        { "type": "text", "id": "time_label", "label": "Time label", "default": "6 AM" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Wake-up chai" },
+        { "type": "text", "id": "text", "label": "Line", "default": "Start the day with the café blend." },
+        { "type": "product", "id": "product", "label": "Product" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Chai through the day",
+      "blocks": [
+        { "type": "moment", "settings": { "start_hour": 6, "time_label": "6 AM", "title": "Wake-up chai", "text": "Start the day with the café blend." } },
+        { "type": "moment", "settings": { "start_hour": 9, "time_label": "9 AM", "title": "Breakfast cup", "text": "Chai and a biscuit to dunk." } },
+        { "type": "moment", "settings": { "start_hour": 11, "time_label": "11 AM", "title": "Mid-morning break", "text": "Step away for a cup between tasks." } },
+        { "type": "moment", "settings": { "start_hour": 13, "time_label": "1 PM", "title": "After lunch", "text": "Something sweet with your chai." } },
+        { "type": "moment", "settings": { "start_hour": 16, "time_label": "4 PM", "title": "Evening chai", "text": "The classic chai and Osmania hour." } },
+        { "type": "moment", "settings": { "start_hour": 19, "time_label": "7 PM", "title": "With family", "text": "A pot for everyone at home." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

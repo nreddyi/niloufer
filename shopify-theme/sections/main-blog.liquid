@@ -1,0 +1,28 @@
+<nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li><li aria-current="page">{{ blog.title }}</li></ol></nav>
+<section class="wrap coll">
+  <div class="coll-head"><div><h1>{{ blog.title }}</h1></div></div>
+  {%- paginate blog.articles by section.settings.posts_per_page -%}
+    {%- if blog.articles.size > 0 -%}
+      <ul class="coll-grid post-grid">
+        {%- for article in blog.articles -%}
+          <li class="product post-card">
+            {%- if article.image != blank -%}
+              <a class="product-media" href="{{ article.url }}">{{ article.image | image_url: width: 800 | image_tag: alt: article.image.alt | default: article.title, loading: 'lazy', width: 600, height: 400 }}</a>
+            {%- endif -%}
+            <div class="product-info">
+              <p class="product-cat"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%-d %b %Y' }}</time></p>
+              <h3><a href="{{ article.url }}">{{ article.title }}</a></h3>
+              <p class="product-meta">{{ article.excerpt_or_content | strip_html | truncate: 140 }}</p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- render 'pagination', paginate: paginate -%}
+    {%- else -%}
+      <p class="coll-empty">No posts yet.</p>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+{% schema %}
+{ "name": "Blog", "settings": [ { "type": "range", "id": "posts_per_page", "label": "Posts per page", "min": 6, "max": 24, "step": 3, "default": 12 } ] }
+{% endschema %}

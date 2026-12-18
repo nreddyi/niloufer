@@ -1,0 +1,21 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'general.home' | t }} · {{ shop.name }} gift card</title>
+  <style>body{font-family:Inter,system-ui,sans-serif;background:#faf7f2;color:#17130f;margin:0;display:grid;place-items:center;min-height:100vh;padding:24px}.gc{max-width:460px;width:100%;background:#fff;border:1px solid #e8e1d6;border-radius:16px;padding:32px;text-align:center}.gc img{max-width:140px;margin-bottom:12px}.gc b{display:block;font-size:2rem;margin:8px 0}.gc code{display:block;font-size:1.3rem;letter-spacing:.08em;background:#faf7f2;border-radius:8px;padding:12px;margin:16px 0}.gc a{display:inline-block;margin-top:12px;padding:12px 22px;background:#17130f;color:#fff;border-radius:10px;text-decoration:none}</style>
+  {{ content_for_header }}
+</head>
+<body>
+  <main class="gc">
+    <img src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name | escape }}" width="140" height="52">
+    <h1>Gift card</h1>
+    <b>{{ gift_card.initial_value | money_without_trailing_zeros }}</b>
+    {%- if gift_card.balance != gift_card.initial_value -%}<p>Balance: {{ gift_card.balance | money_without_trailing_zeros }}</p>{%- endif -%}
+    <code>{{ gift_card.code | format_code }}</code>
+    {%- if gift_card.enabled == false or gift_card.expired -%}<p>This gift card is no longer valid.</p>{%- endif -%}
+    <a href="{{ shop.url }}">Shop now</a>
+  </main>
+</body>
+</html>

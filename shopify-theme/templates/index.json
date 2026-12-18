@@ -1,0 +1,446 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slider",
+      "settings": {
+        "aria_label": "Our products",
+        "autoplay_seconds": 6
+      },
+      "blocks": {
+        "b1": {
+          "type": "intro",
+          "settings": {
+            "eyebrow": "Niloufer tea powders",
+            "heading": "The Master <em>Secret</em>",
+            "tagline": "to the Perfect Cup of Tea",
+            "button_label": "Shop tea powders",
+            "button_link": "shopify://collections/tea-powder",
+            "button_2_label": "Explore Platinum",
+            "button_2_link": "shopify://products/niloufer-platinum-tea-powder",
+            "bg": "#f6e7d3",
+            "ink": "#ebcfa8"
+          }
+        },
+        "b2": {
+          "type": "product",
+          "settings": {
+            "product": "osmania-and-tea-powders-combo",
+            "eyebrow": "Combo",
+            "heading": "Osmania &amp; <em>Tea</em> combo",
+            "tagline": "The classic Hyderabad pairing",
+            "bundled_image": "combo",
+            "bg": "#f8e1d8",
+            "ink": "#eeb4a3"
+          }
+        },
+        "b3": {
+          "type": "product",
+          "settings": {
+            "product": "niloufer-platinum-tea-powder",
+            "eyebrow": "Tea powder",
+            "heading": "Niloufer <em>Platinum</em>",
+            "tagline": "Rich, refreshing CTC leaf tea",
+            "bundled_image": "platinum",
+            "bg": "#efe7f3",
+            "ink": "#d9c8e3"
+          }
+        },
+        "b4": {
+          "type": "product",
+          "settings": {
+            "product": "niloufer-double-delight-tea-powder",
+            "eyebrow": "Tea powder",
+            "heading": "Double <em>Delight</em>",
+            "tagline": "Everyday tea with a comforting taste",
+            "bundled_image": "double_delight",
+            "bg": "#e4f0e3",
+            "ink": "#bfd9bd"
+          }
+        },
+        "b5": {
+          "type": "product",
+          "settings": {
+            "product": "osmania-biscuits-classic",
+            "eyebrow": "Biscuits",
+            "heading": "Osmania <em>Biscuits</em>",
+            "tagline": "Made to be dunked",
+            "bundled_image": "osmania",
+            "bg": "#f6e3b4",
+            "ink": "#e8cb83"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ]
+    },
+    "categories": {
+      "type": "category-tiles",
+      "blocks": {
+        "b1": {
+          "type": "tile",
+          "settings": {
+            "title": "Tea Powder",
+            "bundled": "tea-platinum",
+            "link": "shopify://collections/tea-powder"
+          }
+        },
+        "b2": {
+          "type": "tile",
+          "settings": {
+            "title": "Cookies",
+            "bundled": "osmania-biscuits",
+            "link": "shopify://collections/cookies"
+          }
+        },
+        "b3": {
+          "type": "tile",
+          "settings": {
+            "title": "Chai Biscuit Combos",
+            "bundled": "combo-osmania-tea",
+            "link": "shopify://collections/chai-biscuit-combos"
+          }
+        },
+        "b4": {
+          "type": "tile",
+          "settings": {
+            "title": "Gift Hampers",
+            "bundled": "gift-delights",
+            "link": "shopify://collections/gift-hampers"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "shop": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Shop Niloufer",
+        "products_to_show": 12,
+        "show_qty": true,
+        "anchor": "shop",
+        "show_filters": true,
+        "all_label": "All",
+        "show_sort": true
+      },
+      "blocks": {
+        "b1": {
+          "type": "filter",
+          "settings": {
+            "label": "Tea powder",
+            "match": "Tea Powder"
+          }
+        },
+        "b2": {
+          "type": "filter",
+          "settings": {
+            "label": "Biscuits",
+            "match": "Cookies"
+          }
+        },
+        "b3": {
+          "type": "filter",
+          "settings": {
+            "label": "Combos",
+            "match": "Combo"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "gifts": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Gift boxes",
+        "subheading": "Treazures gift boxes for every occasion",
+        "collection": "gift-hampers",
+        "products_to_show": 10,
+        "show_qty": true,
+        "surface": true,
+        "anchor": "gifts",
+        "show_filters": false,
+        "show_sort": false,
+        "link_label": "View all gift hampers",
+        "link": "shopify://collections/gift-hampers"
+      }
+    },
+    "picker": {
+      "type": "gift-picker",
+      "settings": {
+        "heading": "Find the right gift box",
+        "collection": "gift-hampers",
+        "products_to_show": 8,
+        "low_limit": 1000,
+        "high_limit": 2000
+      }
+    },
+    "about": {
+      "type": "video-about",
+      "settings": {
+        "youtube_id": "cfvaTCQNEZI",
+        "eyebrow": "About Café Niloufer",
+        "heading": "The home of chai that is truly Hyderabadi.",
+        "text": "<p>Sri A. Babu Rao founded Café Niloufer in 1978. Five outlets later, the city still stops here for its cup, and the same blend goes into every pack of Niloufer tea powder we sell.</p>",
+        "link_label": "Read our story",
+        "link": "shopify://pages/about-us"
+      },
+      "blocks": {
+        "b1": {
+          "type": "stat",
+          "settings": {
+            "label": "Founded",
+            "value": "1978"
+          }
+        },
+        "b2": {
+          "type": "stat",
+          "settings": {
+            "label": "Outlets",
+            "value": "5"
+          }
+        },
+        "b3": {
+          "type": "stat",
+          "settings": {
+            "label": "Instagram",
+            "value": "30,000+"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "timeline": {
+      "type": "tea-timeline",
+      "settings": {
+        "heading": "Chai through the day",
+        "subheading": "Pick your moment. Each one comes with something from the shop.",
+        "city": "Hyderabad"
+      },
+      "blocks": {
+        "b1": {
+          "type": "moment",
+          "settings": {
+            "start_hour": 6,
+            "time_label": "6 AM",
+            "title": "Wake-up chai",
+            "text": "Start the day with the café blend.",
+            "product": "niloufer-supreme-tea-powder"
+          }
+        },
+        "b2": {
+          "type": "moment",
+          "settings": {
+            "start_hour": 9,
+            "time_label": "9 AM",
+            "title": "Breakfast cup",
+            "text": "Chai and a biscuit to dunk.",
+            "product": "osmania-biscuits-classic"
+          }
+        },
+        "b3": {
+          "type": "moment",
+          "settings": {
+            "start_hour": 11,
+            "time_label": "11 AM",
+            "title": "Mid-morning break",
+            "text": "Step away for a cup between tasks.",
+            "product": "niloufer-double-delight-tea-powder"
+          }
+        },
+        "b4": {
+          "type": "moment",
+          "settings": {
+            "start_hour": 13,
+            "time_label": "1 PM",
+            "title": "After lunch",
+            "text": "Something sweet with your chai.",
+            "product": "dry-fruit-biscuits"
+          }
+        },
+        "b5": {
+          "type": "moment",
+          "settings": {
+            "start_hour": 16,
+            "time_label": "4 PM",
+            "title": "Evening chai",
+            "text": "The classic chai and Osmania hour.",
+            "product": "osmania-and-tea-powders-combo"
+          }
+        },
+        "b6": {
+          "type": "moment",
+          "settings": {
+            "start_hour": 19,
+            "time_label": "7 PM",
+            "title": "With family",
+            "text": "A pot for everyone at home.",
+            "product": "platinum-tea-powder-with-osmania-fruit-biscuits-combo"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ]
+    },
+    "reels": {
+      "type": "video-reels",
+      "settings": {
+        "eyebrow": "On Instagram",
+        "heading": "Chai that makes the world stop",
+        "subheading": "30,000+ followers on Instagram",
+        "link_label": "Follow @cafeniloufer"
+      },
+      "blocks": {
+        "b1": {
+          "type": "reel",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/871a929974e74d28b8a25bc37b8aa121.mp4"
+          }
+        },
+        "b2": {
+          "type": "reel",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/c5cc48135465484594ba225d9385c2f6.mp4"
+          }
+        },
+        "b3": {
+          "type": "reel",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/4848a76bdaad4c74bbf25155cf649064.mp4"
+          }
+        },
+        "b4": {
+          "type": "reel",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/o/v/c1b2de1c08d44017b98b6b99db3dd102.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "reviews": {
+      "type": "testimonials",
+      "settings": {
+        "eyebrow": "Reviews",
+        "heading": "What our guests say"
+      },
+      "blocks": {
+        "b1": {
+          "type": "review",
+          "settings": {
+            "quote": "Whenever I need a break from my busy schedule, Cafe Niloufer is my first choice. Their tea has a rich, comforting taste that never disappoints. Pair it with a fresh bun maska, and the day instantly feels better. The quality and consistency keep bringing me back every single time.",
+            "name": "Rahul Verma",
+            "role": "Marketing Executive"
+          }
+        },
+        "b2": {
+          "type": "review",
+          "settings": {
+            "quote": "I've tried tea at many places, but nothing comes close to the taste at Cafe Niloufer. Every cup feels perfectly brewed, and the freshness is always noticeable. Whether I'm meeting friends or taking a quick break, this place never lets me down.",
+            "name": "Priya Sharma",
+            "role": "Software Engineer"
+          }
+        },
+        "b3": {
+          "type": "review",
+          "settings": {
+            "quote": "Cafe Niloufer HITEC City is my favourite place for client meetings that don't need a formal office. Great tea, delicious snacks, and a welcoming atmosphere make every conversation more enjoyable.",
+            "name": "Nikhil Jain",
+            "role": "Business Consultant"
+          }
+        },
+        "b4": {
+          "type": "review",
+          "settings": {
+            "quote": "I've been visiting the Lakdikapul Cafe Niloufer for years, and it still feels like home. The taste of their signature tea has never changed, and that's what keeps me coming back. Every visit brings back fond memories with family and friends.",
+            "name": "Anita Patel",
+            "role": "Business Owner"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "workshop": {
+      "type": "workshop",
+      "settings": {
+        "eyebrow": "Tea workshop",
+        "heading": "Niloufer Tea Workshop",
+        "text": "A hands-on session on tea blending, tasting and sourcing.",
+        "button_label": "Reserve a seat",
+        "button_link": "shopify://pages/contact"
+      },
+      "blocks": {
+        "b1": {
+          "type": "row",
+          "settings": {
+            "label": "Registration",
+            "value": "₹1,500"
+          }
+        },
+        "b2": {
+          "type": "row",
+          "settings": {
+            "label": "Time",
+            "value": "12 PM"
+          }
+        },
+        "b3": {
+          "type": "row",
+          "settings": {
+            "label": "Next sessions",
+            "value": "[Add upcoming dates]"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "categories",
+    "shop",
+    "gifts",
+    "picker",
+    "about",
+    "timeline",
+    "reels",
+    "reviews",
+    "workshop"
+  ]
+}

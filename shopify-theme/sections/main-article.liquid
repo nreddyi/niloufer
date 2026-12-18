@@ -1,0 +1,13 @@
+<nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li><li><a href="{{ blog.url }}">{{ blog.title }}</a></li><li aria-current="page">{{ article.title }}</li></ol></nav>
+<article class="wrap page-narrow">
+  <p class="product-cat"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: '%-d %B %Y' }}</time>{% if article.author != blank %} · {{ article.author }}{% endif %}</p>
+  <h1 class="page-title">{{ article.title }}</h1>
+  {%- if article.image != blank -%}
+    <div class="article-img">{{ article.image | image_url: width: 1400 | image_tag: alt: article.image.alt | default: article.title, width: 1400, height: 800, loading: 'eager' }}</div>
+  {%- endif -%}
+  <div class="rte">{{ article.content }}</div>
+  <p><a class="text-link" href="{{ blog.url }}">&larr; Back to {{ blog.title }}</a></p>
+</article>
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

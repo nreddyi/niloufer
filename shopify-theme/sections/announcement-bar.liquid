@@ -1,0 +1,28 @@
+<div class="utility">
+  <div class="wrap utility-inner">
+    <p>{{ section.settings.text }}</p>
+    <p class="utility-right">
+      {%- if section.settings.phone != blank -%}
+        <a href="tel:{{ section.settings.phone | replace: ' ', '' }}">{{ section.settings.phone }}</a>
+      {%- endif -%}
+      {%- if section.settings.phone != blank and section.settings.help_link != blank -%}<span aria-hidden="true">·</span>{%- endif -%}
+      {%- if section.settings.help_link != blank -%}
+        <a href="{{ section.settings.help_link }}">{{ section.settings.help_label }}</a>
+      {%- endif -%}
+    </p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Top bar",
+  "class": "section-announcement",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Message", "default": "Order online, delivered to your home" },
+    { "type": "text", "id": "phone", "label": "Phone number", "default": "+91 84668 68670" },
+    { "type": "text", "id": "help_label", "label": "Help link label", "default": "Help" },
+    { "type": "url", "id": "help_link", "label": "Help link" }
+  ],
+  "presets": [{ "name": "Top bar" }]
+}
+{% endschema %}

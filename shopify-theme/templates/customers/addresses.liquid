@@ -1,0 +1,51 @@
+<nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li><li><a href="{{ routes.account_url }}">My account</a></li><li aria-current="page">Addresses</li></ol></nav>
+<section class="wrap page-narrow auth">
+  <h1 class="page-title">Addresses</h1>
+  <p><a class="text-link" href="{{ routes.account_url }}">&larr; Back to my account</a></p>
+  {%- paginate customer.addresses by 10 -%}
+    <ul class="address-list">
+      {%- for address in customer.addresses -%}
+        <li class="address-card">
+          {%- if address == customer.default_address -%}<p class="product-cat">Default</p>{%- endif -%}
+          <p>{{ address | format_address }}</p>
+          <details>
+            <summary>Edit</summary>
+            {%- form 'customer_address', address, class: 'form-stack' -%}
+              <label class="field"><span>First name</span><input name="address[first_name]" value="{{ form.first_name }}"></label>
+              <label class="field"><span>Last name</span><input name="address[last_name]" value="{{ form.last_name }}"></label>
+              <label class="field"><span>Address</span><input name="address[address1]" value="{{ form.address1 }}"></label>
+              <label class="field"><span>Apartment, suite</span><input name="address[address2]" value="{{ form.address2 }}"></label>
+              <label class="field"><span>City</span><input name="address[city]" value="{{ form.city }}"></label>
+              <label class="field"><span>Country</span><input name="address[country]" value="{{ form.country }}"></label>
+              <label class="field"><span>State / province</span><input name="address[province]" value="{{ form.province }}"></label>
+              <label class="field"><span>PIN / postal code</span><input name="address[zip]" value="{{ form.zip }}"></label>
+              <label class="field"><span>Phone</span><input name="address[phone]" value="{{ form.phone }}"></label>
+              <label class="check"><input type="checkbox" name="address[default]" value="1"{% if address == customer.default_address %} checked{% endif %}> Set as default address</label>
+              <button type="submit" class="btn btn-dark">Save address</button>
+            {%- endform -%}
+            <form method="post" action="{{ address.url }}" onsubmit="return confirm('Delete this address?')">
+              <input type="hidden" name="_method" value="delete">
+              <button type="submit" class="link-btn">Delete</button>
+            </form>
+          </details>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- render 'pagination', paginate: paginate -%}
+  {%- endpaginate -%}
+  <h2>Add a new address</h2>
+  {%- form 'customer_address', customer.new_address, class: 'form-stack' -%}
+    {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <label class="field"><span>First name</span><input name="address[first_name]"></label>
+    <label class="field"><span>Last name</span><input name="address[last_name]"></label>
+    <label class="field"><span>Address</span><input name="address[address1]"></label>
+    <label class="field"><span>Apartment, suite</span><input name="address[address2]"></label>
+    <label class="field"><span>City</span><input name="address[city]"></label>
+    <label class="field"><span>Country</span><input name="address[country]" value="India"></label>
+    <label class="field"><span>State / province</span><input name="address[province]"></label>
+    <label class="field"><span>PIN / postal code</span><input name="address[zip]"></label>
+    <label class="field"><span>Phone</span><input name="address[phone]"></label>
+    <label class="check"><input type="checkbox" name="address[default]" value="1"> Set as default address</label>
+    <button type="submit" class="btn btn-dark">Add address</button>
+  {%- endform -%}
+</section>

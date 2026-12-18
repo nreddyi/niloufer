@@ -1,0 +1,10 @@
+<section class="wrap page-narrow auth">
+  <h1 class="page-title">Activate your account</h1>
+  {%- form 'activate_customer_password', class: 'form-stack' -%}
+    {%- if form.errors -%}<div class="form-error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+    <label class="field"><span>Password</span><input type="password" name="customer[password]" autocomplete="new-password" required></label>
+    <label class="field"><span>Confirm password</span><input type="password" name="customer[password_confirmation]" autocomplete="new-password" required></label>
+    <button type="submit" class="btn btn-dark">Activate account</button>
+    <button type="submit" name="decline" class="link-btn">Decline invitation</button>
+  {%- endform -%}
+</section>

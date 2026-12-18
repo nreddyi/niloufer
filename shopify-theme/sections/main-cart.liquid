@@ -1,0 +1,46 @@
+<nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li><li aria-current="page">{{ 'cart.title' | t }}</li></ol></nav>
+<section class="wrap cart-page">
+  <h1 class="page-title">{{ 'cart.title' | t }}</h1>
+  {%- if cart.item_count == 0 -%}
+    <p>{{ 'cart.empty' | t }}</p>
+    <p><a class="btn btn-dark" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a></p>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" novalidate class="cart-form">
+      <ul class="cart-page-lines">
+        {%- for item in cart.items -%}
+          <li class="cart-page-line">
+            <a class="cart-page-img" href="{{ item.url }}">{% if item.image != blank %}{{ item.image | image_url: width: 240 | image_tag: alt: item.image.alt | default: item.product.title, width: 120, height: 120, loading: 'lazy' }}{% endif %}</a>
+            <div class="cart-page-info">
+              <a href="{{ item.url }}" class="cart-page-name">{{ item.product.title }}</a>
+              {%- unless item.product.has_only_default_variant -%}<p class="cart-page-var">{{ item.variant.title }}</p>{%- endunless -%}
+              <p class="cart-page-var">{{ item.original_price | money_without_trailing_zeros }}</p>
+              {%- for discount in item.line_level_discount_allocations -%}<p class="cart-page-var">{{ discount.discount_application.title }} (−{{ discount.amount | money_without_trailing_zeros }})</p>{%- endfor -%}
+            </div>
+            <div class="qty">
+              <label class="visually-hidden" for="qty-{{ item.index }}">Quantity of {{ item.product.title | escape }}</label>
+              <input id="qty-{{ item.index }}" class="qty-input" type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric">
+            </div>
+            <p class="cart-page-total">{{ item.final_line_price | money_without_trailing_zeros }}</p>
+            <a class="cart-page-remove" href="{{ item.url_to_remove }}" aria-label="Remove {{ item.product.title | escape }}">Remove</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="cart-page-foot">
+        {%- if settings.cart_note -%}
+          <label class="field"><span>Order note</span><textarea name="note" rows="3">{{ cart.note }}</textarea></label>
+        {%- endif -%}
+        <div class="cart-page-sum">
+          <p class="cart-page-sub"><span>{{ 'cart.subtotal' | t }}</span><b>{{ cart.total_price | money_without_trailing_zeros }}</b></p>
+          <p class="cart-page-note">{{ 'cart.shipping_note' | t }}</p>
+          <div class="cart-page-actions">
+            <button type="submit" name="update" class="btn btn-light">Update cart</button>
+            <button type="submit" name="checkout" class="btn btn-primary">{{ 'cart.checkout' | t }}</button>
+          </div>
+        </div>
+      </div>
+    </form>
+  {%- endif -%}
+</section>
+{% schema %}
+{ "name": "Cart page", "settings": [] }
+{% endschema %}

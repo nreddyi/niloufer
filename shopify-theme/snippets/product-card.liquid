@@ -1,0 +1,82 @@
+{%- comment -%}
+  Product card (home carousels, collection grid, related products, search).
+  Params: product (required), show_qty (bool), order (number, for "featured" sort), lazy (bool, default true)
+{%- endcomment -%}
+{%- liquid
+  assign card = product
+  assign available = card.available
+  assign on_sale = false
+  if card.compare_at_price > card.price and available
+    assign on_sale = true
+    assign saving = card.compare_at_price | minus: card.price
+  endif
+  assign rating_count = card.metafields.reviews.rating_count | default: 0 | plus: 0
+  assign multi = false
+  unless card.has_only_default_variant
+    assign multi = true
+  endunless
+  assign load = 'lazy'
+  if lazy == false
+    assign load = 'eager'
+  endif
+-%}
+<li class="product coll-card{% unless available %} is-out{% endunless %}"
+    data-name="{{ card.title | escape }}"
+    data-price="{{ card.price }}"
+    data-order="{{ order | default: 0 }}"
+    data-stock="{% if available %}1{% else %}0{% endif %}"
+    data-type="{{ card.type | handleize }}"
+    data-tags="{% for tag in card.tags %}{{ tag | handleize }}{% unless forloop.last %} {% endunless %}{% endfor %}">
+  <a class="product-media" href="{{ card.url }}">
+    {%- if card.featured_image != blank -%}
+      {{ card.featured_image | image_url: width: 600 | image_tag: widths: '240, 360, 480, 600', sizes: '(min-width: 1100px) 22vw, (min-width: 700px) 30vw, 70vw', alt: card.featured_image.alt | default: card.title, loading: load, width: 600, height: 600 }}
+    {%- else -%}
+      <img src="{{ 'logo.png' | asset_url }}" alt="{{ card.title | escape }}" loading="{{ load }}" width="600" height="600">
+    {%- endif -%}
+    {%- if on_sale -%}
+      <span class="badge">Save {{ saving | money_without_trailing_zeros }}</span>
+    {%- elsif available == false -%}
+      <span class="badge badge-muted">{{ 'products.sold_out' | t }}</span>
+    {%- endif -%}
+  </a>
+
+  <div class="product-info">
+    <p class="product-cat">{{ card.type | default: card.vendor }}</p>
+    <h3><a href="{{ card.url }}">{{ card.title }}</a></h3>
+    <p class="product-meta">
+      {%- if rating_count > 0 -%}
+        {{ rating_count }} review{% if rating_count != 1 %}s{% endif %}
+      {%- elsif multi and card.options_with_values.size > 0 -%}
+        {{ card.options_with_values[0].values | join: ', ' }}
+      {%- else -%}
+        &nbsp;
+      {%- endif -%}
+    </p>
+    <p class="product-price">
+      <b>{% if card.price_varies %}From {% endif %}{{ card.price | money_without_trailing_zeros }}</b>
+      {%- if on_sale %} <s>{{ card.compare_at_price | money_without_trailing_zeros }}</s>{% endif -%}
+    </p>
+  </div>
+
+  <div class="product-buy">
+    {%- if available == false -%}
+      <button type="button" class="btn btn-disabled" disabled>{{ 'products.sold_out' | t }}</button>
+    {%- elsif multi -%}
+      <a class="btn btn-primary" href="{{ card.url }}">{{ 'products.choose_options' | t }}</a>
+    {%- else -%}
+      {%- form 'product', card, class: 'card-form', data-card-form: '' -%}
+        <input type="hidden" name="id" value="{{ card.selected_or_first_available_variant.id }}">
+        {%- if show_qty -%}
+          <div class="qty">
+            <button type="button" class="qty-btn" data-step="-1" aria-label="Decrease quantity of {{ card.title | escape }}">−</button>
+            <input type="number" name="quantity" class="qty-input" value="1" min="1" max="20" inputmode="numeric" aria-label="Quantity of {{ card.title | escape }}">
+            <button type="button" class="qty-btn" data-step="1" aria-label="Increase quantity of {{ card.title | escape }}">+</button>
+          </div>
+        {%- else -%}
+          <input type="hidden" name="quantity" value="1">
+        {%- endif -%}
+        <button type="submit" class="btn btn-primary add-to-cart" data-add-to-cart data-product-title="{{ card.title | escape }}">{{ 'products.add_to_cart' | t }}</button>
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+</li>

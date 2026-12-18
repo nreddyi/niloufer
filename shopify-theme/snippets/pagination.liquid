@@ -1,0 +1,20 @@
+{%- comment -%} Page numbers. Param: paginate (the object from a {% paginate %} tag). {%- endcomment -%}
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination" role="navigation" aria-label="Pagination">
+    {%- if paginate.previous -%}
+      <a class="page-link page-prev" href="{{ paginate.previous.url }}" aria-label="{{ 'general.pagination_previous' | t }}">&larr;</a>
+    {%- endif -%}
+    {%- for part in paginate.parts -%}
+      {%- if part.is_link -%}
+        <a class="page-link" href="{{ part.url }}" aria-label="Page {{ part.title }}">{{ part.title }}</a>
+      {%- elsif part.title == paginate.current_page -%}
+        <span class="page-link is-current" aria-current="page">{{ part.title }}</span>
+      {%- else -%}
+        <span class="page-link is-gap">{{ part.title }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if paginate.next -%}
+      <a class="page-link page-next" href="{{ paginate.next.url }}" aria-label="{{ 'general.pagination_next' | t }}">&rarr;</a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}
